@@ -19,6 +19,7 @@ export class LoginComponent implements OnInit {
   loginForm!: FormGroup;
   submitted = false;
   IsSccuess = false;
+  passwordVisible = false;
   serverError: string = '';
   returnUrl: string = '/admin/tours';
 

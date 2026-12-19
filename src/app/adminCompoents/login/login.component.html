@@ -1,79 +1,86 @@
-<section class="container my-5">
-    <div class="row justify-content-center">
-      <div class="col-md-6 col-lg-5">
-        <div class="card shadow-lg border-0 rounded-4">
-          <div class="card-body p-5">
-  
-            <!-- Logo -->
-            <div class="text-center mb-4">
-              <img src="assets/images/TrophyLogo.gif" alt="Trophy Catch logo" class="mb-3" width="70" height="70">
-              <h3 class="fw-bold">Log with your account</h3>
-            </div>
-  
-            <!-- Form -->
-            <form [formGroup]="loginForm" (ngSubmit)="onSubmit()">
-  
-              <!-- Full Name -->
-             
-  
-              <!-- Email -->
-              <div class="mb-3">
-                <label for="email" class="form-label">Email</label>
-                <input [ngClass]="{
-                    'is-invalid': loginForm.get('email')?.invalid && (loginForm.get('email')?.touched || loginForm.get('email')?.dirty),
-                    'is-valid': loginForm.get('email')?.valid && (loginForm.get('email')?.touched || loginForm.get('email')?.dirty)
-                }" id="email" type="email" class="form-control" formControlName="email" placeholder="example@email.com">
-                @if(loginForm.get('email')?.invalid && (loginForm.get('email')?.touched||loginForm.get('email')?.dirty)){
-                <div class="text-danger small mt-1">
-                  Valid Email is required.
-                </div>
-            }
-              </div>
-  
-              <!-- Password -->
-              <div class="mb-3">
-                <label for="password" class="form-label">Password</label>
-                <input [ngClass]="{
-                    'is-invalid': loginForm.get('password')?.invalid && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty),
-                    'is-valid': loginForm.get('password')?.valid && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty)
-                }" id="password" type="password" class="form-control" formControlName="password" placeholder="••••••">
-               @if(loginForm.get('password')?.invalid && (loginForm.get('password')?.touched ||loginForm.get('password')?.dirty)){
-                <div class="text-danger small mt-1"
-                    >
-                    password must be at least 6 characters
-                    a minimum of 1 lower case letter [a-z]
-                    a minimum of 1 upper case letter [A-Z]
-                    a minimum of 1 numeric character [0-9]                </div>
-            }
-              </div>
-  
-              <!-- Confirm Password -->
-           
-  
-              <!-- Phone -->
-             
-  
-              <!-- Submit -->
-              <div class="d-flex justify-content-center gap-3 mt-4">
-                <!-- Login Button -->
-                <button type="submit" class="btn btn-lg btn-primary px-4 shadow-sm">
-                  <i class="fa-solid fa-right-to-bracket me-2"></i> Log In
-                </button>
-                            
-              </div>
-              
+<main class="login-page">
+  <section class="login-card" aria-labelledby="login-title">
+    <span class="fishing-line" aria-hidden="true"></span>
+    <i class="card-fish card-fish-top fa-solid fa-fish" aria-hidden="true"></i>
+    <i class="card-fish card-fish-bottom fa-solid fa-fish" aria-hidden="true"></i>
 
-              @if(IsSccuess==true){
-                <div class="alert alert-success text-center">
-                  Logining successful!.
-                </div>
-              }
-  
-    
-            </form>
-          </div>
+    <div class="login-brand">
+      <img src="assets/images/TrophyLogo.gif" alt="Trophy Catch logo" width="82" height="82">
+      <span class="brand-caption">Trophy Catch · Hurghada</span>
+    </div>
+
+    <header class="login-heading">
+      <span class="heading-kicker">Welcome back, captain</span>
+      <h1 id="login-title">Log in to your account</h1>
+      <p>Sign in to get back to your fishing adventures.</p>
+    </header>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-field">
+        <label for="email">Email address</label>
+        <div class="input-wrap">
+          <i class="field-icon fa-solid fa-fish" aria-hidden="true"></i>
+          <input
+            [ngClass]="{
+              'is-invalid': loginForm.get('email')?.invalid && (loginForm.get('email')?.touched || loginForm.get('email')?.dirty),
+              'is-valid': loginForm.get('email')?.valid && (loginForm.get('email')?.touched || loginForm.get('email')?.dirty)
+            }"
+            id="email"
+            type="email"
+            class="form-control"
+            formControlName="email"
+            placeholder="example@email.com"
+            autocomplete="username">
         </div>
+        @if (loginForm.get('email')?.invalid && (loginForm.get('email')?.touched || loginForm.get('email')?.dirty)) {
+          <div class="field-error">Please enter a valid email address.</div>
+        }
       </div>
+
+      <div class="form-field">
+        <label for="password">Password</label>
+        <div class="input-wrap">
+          <i class="field-icon fa-solid fa-anchor" aria-hidden="true"></i>
+          <input
+            [ngClass]="{
+              'is-invalid': loginForm.get('password')?.invalid && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty),
+              'is-valid': loginForm.get('password')?.valid && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty)
+            }"
+            id="password"
+            [type]="passwordVisible ? 'text' : 'password'"
+            class="form-control"
+            formControlName="password"
+            placeholder="Enter your password"
+            autocomplete="current-password">
+          <button
+            type="button"
+            class="password-toggle"
+            [attr.aria-label]="passwordVisible ? 'Hide password' : 'Show password'"
+            (click)="passwordVisible = !passwordVisible">
+            <i [class]="passwordVisible ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'" aria-hidden="true"></i>
+          </button>
+        </div>
+        @if (loginForm.get('password')?.invalid && (loginForm.get('password')?.touched || loginForm.get('password')?.dirty)) {
+          <div class="field-error">Password is required.</div>
+        }
+      </div>
+
+      <button type="submit" class="login-button">
+        <i class="fa-solid fa-right-to-bracket" aria-hidden="true"></i>
+        <span>Log In</span>
+        <i class="fa-solid fa-arrow-right button-arrow" aria-hidden="true"></i>
+      </button>
+
+      @if (IsSccuess) {
+        <div class="alert alert-success text-center mt-3 mb-0" role="status">
+          Login successful!
+        </div>
+      }
+    </form>
+
+    <div class="login-footer">
+      <i class="fa-solid fa-water" aria-hidden="true"></i>
+      <span>Your next catch is just a login away</span>
     </div>
   </section>
-  
+</main>
