@@ -1,0 +1,163 @@
+<main class="custom-trip-page" [attr.dir]="language() === 'ar' ? 'rtl' : 'ltr'">
+  <section class="trip-hero">
+    <div class="hero-watermark" aria-hidden="true"><i class="fa-solid fa-fish-fins"></i></div>
+    <div class="trip-hero-content">
+      <span class="hero-eyebrow"><i class="fa-solid fa-anchor"></i> {{ 'CUSTOM_TRIP.HERO_TAG' | t }}</span>
+      <h1>{{ 'CUSTOM_TRIP.TITLE' | t }}</h1>
+      <p>{{ 'CUSTOM_TRIP.INTRO' | t }}</p>
+      <a class="hero-cta" href="#trip-request">
+        {{ 'CUSTOM_TRIP.START_PLANNING' | t }}
+        <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+      </a>
+    </div>
+    <div class="hero-stats" aria-label="Fishing trip highlights">
+      <div><i class="fa-solid fa-fish"></i><span>{{ 'CUSTOM_TRIP.HERO_STAT_ONE' | t }}</span></div>
+      <div><i class="fa-solid fa-water"></i><span>{{ 'CUSTOM_TRIP.HERO_STAT_TWO' | t }}</span></div>
+      <div><i class="fa-solid fa-compass"></i><span>{{ 'CUSTOM_TRIP.HERO_STAT_THREE' | t }}</span></div>
+    </div>
+  </section>
+
+  <section class="trip-content" id="trip-request">
+    <div class="trip-intro">
+      <span class="section-kicker">{{ 'CUSTOM_TRIP.FORM_KICKER' | t }}</span>
+      <h2>{{ 'CUSTOM_TRIP.FORM_TITLE' | t }}</h2>
+      <p>{{ 'CUSTOM_TRIP.FORM_INTRO' | t }}</p>
+      <div class="trip-perks">
+        <div><span class="perk-icon"><i class="fa-solid fa-location-dot"></i></span><span>{{ 'CUSTOM_TRIP.PERK_ONE' | t }}</span></div>
+        <div><span class="perk-icon"><i class="fa-solid fa-fish-fins"></i></span><span>{{ 'CUSTOM_TRIP.PERK_TWO' | t }}</span></div>
+        <div><span class="perk-icon"><i class="fa-solid fa-life-ring"></i></span><span>{{ 'CUSTOM_TRIP.PERK_THREE' | t }}</span></div>
+      </div>
+      <div class="hook-note">
+        <i class="fa-solid fa-anchor" aria-hidden="true"></i>
+        <p>{{ 'CUSTOM_TRIP.HOOK_NOTE' | t }}</p>
+      </div>
+    </div>
+
+    <form class="trip-form" [formGroup]="tripForm" (ngSubmit)="submitRequest()" novalidate>
+      <div class="form-heading">
+        <span><i class="fa-solid fa-fish"></i> {{ 'CUSTOM_TRIP.FORM_BADGE' | t }}</span>
+        <p>{{ 'CUSTOM_TRIP.REQUIRED_NOTE' | t }}</p>
+      </div>
+
+      <fieldset>
+        <legend><span>01</span> {{ 'CUSTOM_TRIP.TRIP_DETAILS' | t }}</legend>
+        <div class="form-grid">
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.ARRIVAL_DATE' | t }} <b>*</b></span>
+            <input type="date" formControlName="ArrivalDate" [min]="today" required>
+            @if (tripForm.controls.ArrivalDate.touched && tripForm.controls.ArrivalDate.invalid) {
+              <small>{{ 'CUSTOM_TRIP.REQUIRED_FIELD' | t }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.DEPARTURE_DATE' | t }} <b>*</b></span>
+            <input type="date" formControlName="DepartureDate" [min]="tripForm.controls.ArrivalDate.value || today" required>
+            @if (tripForm.controls.DepartureDate.touched && (tripForm.controls.DepartureDate.invalid || tripForm.hasError('departureBeforeArrival'))) {
+              <small>{{ tripForm.hasError('departureBeforeArrival') ? ('CUSTOM_TRIP.DATE_ORDER_ERROR' | t) : ('CUSTOM_TRIP.REQUIRED_FIELD' | t) }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.TOUR_DURATION' | t }} <b>*</b></span>
+            <input type="text" formControlName="TourDuration" maxlength="100" [placeholder]="'CUSTOM_TRIP.DURATION_PLACEHOLDER' | t" required>
+            @if (tripForm.controls.TourDuration.touched && tripForm.controls.TourDuration.invalid) {
+              <small>{{ 'CUSTOM_TRIP.REQUIRED_FIELD' | t }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.ACCOMMODATION' | t }} <b>*</b></span>
+            <input type="text" formControlName="AccommodationType" maxlength="100" [placeholder]="'CUSTOM_TRIP.ACCOMMODATION_PLACEHOLDER' | t" required>
+            @if (tripForm.controls.AccommodationType.touched && tripForm.controls.AccommodationType.invalid) {
+              <small>{{ 'CUSTOM_TRIP.REQUIRED_FIELD' | t }}</small>
+            }
+          </label>
+        </div>
+
+        <div class="guest-heading"><i class="fa-solid fa-people-group"></i>{{ 'CUSTOM_TRIP.GUESTS' | t }}</div>
+        <div class="guest-grid">
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.ADULTS' | t }}</span>
+            <input type="number" formControlName="Adults12Plus" min="0" step="1">
+            @if (tripForm.controls.Adults12Plus.touched && tripForm.controls.Adults12Plus.invalid) {
+              <small>{{ tripForm.controls.Adults12Plus.hasError('integer') ? ('CUSTOM_TRIP.INTEGER_ERROR' | t) : ('CUSTOM_TRIP.REQUIRED_FIELD' | t) }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.CHILDREN_6' | t }}</span>
+            <input type="number" formControlName="Children6Plus" min="0" step="1">
+            @if (tripForm.controls.Children6Plus.touched && tripForm.controls.Children6Plus.invalid) {
+              <small>{{ tripForm.controls.Children6Plus.hasError('integer') ? ('CUSTOM_TRIP.INTEGER_ERROR' | t) : ('CUSTOM_TRIP.REQUIRED_FIELD' | t) }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.CHILDREN_2' | t }}</span>
+            <input type="number" formControlName="Children2Plus" min="0" step="1">
+            @if (tripForm.controls.Children2Plus.touched && tripForm.controls.Children2Plus.invalid) {
+              <small>{{ tripForm.controls.Children2Plus.hasError('integer') ? ('CUSTOM_TRIP.INTEGER_ERROR' | t) : ('CUSTOM_TRIP.REQUIRED_FIELD' | t) }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.INFANTS' | t }}</span>
+            <input type="number" formControlName="Infants" min="0" step="1">
+            @if (tripForm.controls.Infants.touched && tripForm.controls.Infants.invalid) {
+              <small>{{ tripForm.controls.Infants.hasError('integer') ? ('CUSTOM_TRIP.INTEGER_ERROR' | t) : ('CUSTOM_TRIP.REQUIRED_FIELD' | t) }}</small>
+            }
+          </label>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend><span>02</span> {{ 'CUSTOM_TRIP.CONTACT_DETAILS' | t }}</legend>
+        <div class="form-grid">
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.FULL_NAME' | t }} <b>*</b></span>
+            <input type="text" formControlName="FullName" maxlength="150" autocomplete="name" required>
+            @if (tripForm.controls.FullName.touched && tripForm.controls.FullName.invalid) {
+              <small>{{ 'CUSTOM_TRIP.REQUIRED_FIELD' | t }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.EMAIL' | t }} <b>*</b></span>
+            <input type="email" formControlName="EmailAddress" maxlength="200" autocomplete="email" required>
+            @if (tripForm.controls.EmailAddress.touched && tripForm.controls.EmailAddress.invalid) {
+              <small>{{ 'CUSTOM_TRIP.EMAIL_ERROR' | t }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.PHONE' | t }} <b>*</b></span>
+            <input type="tel" formControlName="PhoneNumber" maxlength="30" autocomplete="tel" required>
+            @if (tripForm.controls.PhoneNumber.touched && tripForm.controls.PhoneNumber.invalid) {
+              <small>{{ tripForm.controls.PhoneNumber.hasError('pattern') ? ('CUSTOM_TRIP.PHONE_ERROR' | t) : ('CUSTOM_TRIP.REQUIRED_FIELD' | t) }}</small>
+            }
+          </label>
+          <label class="field">
+            <span>{{ 'CUSTOM_TRIP.SUBJECT' | t }} <b>*</b></span>
+            <input type="text" formControlName="Subject" maxlength="200" required>
+            @if (tripForm.controls.Subject.touched && tripForm.controls.Subject.invalid) {
+              <small>{{ 'CUSTOM_TRIP.REQUIRED_FIELD' | t }}</small>
+            }
+          </label>
+        </div>
+        <label class="field message-field">
+          <span>{{ 'CUSTOM_TRIP.MESSAGE' | t }} <b>*</b></span>
+          <textarea formControlName="Message" rows="5" [placeholder]="'CUSTOM_TRIP.MESSAGE_PLACEHOLDER' | t" required></textarea>
+          @if (tripForm.controls.Message.touched && tripForm.controls.Message.invalid) {
+            <small>{{ 'CUSTOM_TRIP.REQUIRED_FIELD' | t }}</small>
+          }
+        </label>
+      </fieldset>
+
+      <div class="form-footer">
+        <p><i class="fa-solid fa-shield-halved"></i>{{ 'CUSTOM_TRIP.PRIVACY_NOTE' | t }}</p>
+        <button type="submit" [disabled]="isSubmitting">
+          @if (isSubmitting) {
+            <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+            {{ 'CUSTOM_TRIP.SENDING' | t }}
+          } @else {
+            <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+            {{ 'CUSTOM_TRIP.SEND_REQUEST' | t }}
+          }
+        </button>
+      </div>
+    </form>
+  </section>
+</main>

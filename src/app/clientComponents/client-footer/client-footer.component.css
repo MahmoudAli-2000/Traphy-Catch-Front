@@ -1,0 +1,840 @@
+.footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 85% 0%, rgba(35, 183, 184, 0.18), transparent 38%),
+    linear-gradient(135deg, #062c3a 0%, #07566a 58%, #0b5965 100%);
+  color: #d7eff0;
+  padding: 135px 0 20px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.footer::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 125px 0 0;
+  background:
+    linear-gradient(90deg, rgba(2, 39, 54, .38), rgba(2, 39, 54, .12) 48%, rgba(2, 39, 54, .25)),
+    linear-gradient(180deg, rgba(2, 42, 55, .08), rgba(2, 38, 51, .3));
+  pointer-events: none;
+}
+
+.footer-sea {
+  position: absolute;
+  z-index: 4;
+  inset: 0 0 auto;
+  height: 125px;
+  background: #f5fafb;
+  pointer-events: none;
+}
+
+.sea-waves {
+  position: absolute;
+  left: -5%;
+  width: 110%;
+  height: 92px;
+  bottom: 0;
+  overflow: visible;
+}
+
+.sea-waves path {
+  vector-effect: non-scaling-stroke;
+}
+
+.sea-waves-sky {
+  fill: #d8eef0;
+  transform-origin: center bottom;
+  animation: waveDriftBack 12s ease-in-out infinite alternate-reverse;
+}
+
+.sea-waves-back {
+  fill: #8bd7de;
+  transform-origin: center bottom;
+  animation: waveDriftBack 9s ease-in-out infinite alternate;
+}
+
+.sea-waves-middle {
+  fill: #49abc1;
+  transform-origin: center bottom;
+  animation: waveDriftFront 7s ease-in-out infinite alternate-reverse;
+}
+
+.sea-waves-front {
+  fill: #087990;
+  filter: drop-shadow(0 -4px 7px rgba(2, 91, 120, 0.24));
+  transform-origin: center bottom;
+  animation: waveDriftFront 6s ease-in-out infinite alternate;
+}
+
+.wave-foam {
+  fill: none !important;
+  stroke: rgba(224, 250, 247, .72);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 24 13;
+  animation: foamDrift 5s linear infinite;
+}
+
+.boat-route {
+  --boat-width: 140px;
+  position: absolute;
+  z-index: 3;
+  inset-block: 0;
+  left: 24px;
+  width: calc(100% - var(--boat-width) - 48px);
+  animation: boatRoute 24s linear infinite;
+  will-change: transform;
+}
+
+.fishing-boat {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: var(--boat-width);
+  height: 94px;
+  transform-origin: 50% 100%;
+  animation: boatBob 4.4s ease-in-out infinite;
+  filter: drop-shadow(0 7px 5px rgba(2, 42, 52, 0.34));
+}
+
+.boat-facing {
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  animation: boatDirection 24s linear infinite;
+}
+
+.boat-illustration {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.boat-wake,
+.boat-hull-shadow,
+.boat-hull,
+.boat-hull-stripe,
+.boat-deck,
+.boat-engine,
+.boat-engine-detail,
+.boat-cabin,
+.boat-window,
+.boat-window-frame,
+.boat-roof,
+.boat-roof-trim,
+.boat-mast,
+.boat-flag,
+.boat-rail,
+.boat-rail-top,
+.boat-rod,
+.boat-fishing-line,
+.boat-hook-line,
+.boat-hook,
+.boat-life-ring {
+  vector-effect: non-scaling-stroke;
+}
+
+.boat-wake {
+  fill: none;
+  stroke: rgba(215, 246, 239, .8);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 17 10;
+  animation: wakeMove 1.8s ease-in-out infinite;
+}
+
+.boat-hull-shadow {
+  fill: #073847;
+}
+
+.boat-hull {
+  fill: #f5f0e5;
+  stroke: #fffaf0;
+  stroke-width: 2;
+}
+
+.boat-hull-stripe {
+  fill: #df694b;
+}
+
+.boat-deck,
+.boat-roof {
+  fill: #e7c996;
+  stroke: #725e42;
+  stroke-width: 1.5;
+}
+
+.boat-engine {
+  fill: #e85f43;
+  stroke: #482f2b;
+  stroke-width: 1.5;
+}
+
+.boat-engine-detail,
+.boat-window-frame,
+.boat-roof-trim,
+.boat-rail,
+.boat-rail-top,
+.boat-mast {
+  fill: none;
+  stroke: #eef7f1;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.boat-engine-detail {
+  stroke: #4a3b37;
+  stroke-width: 1.5;
+}
+
+.boat-cabin {
+  fill: #f8f8ee;
+  stroke: #a7c7c4;
+  stroke-width: 2;
+}
+
+.boat-window {
+  fill: #3b8997;
+  stroke: #dff5f1;
+  stroke-width: 2;
+}
+
+.boat-roof-trim {
+  stroke: #fff8e9;
+  stroke-width: 3;
+}
+
+.boat-flag {
+  fill: #df694b;
+  stroke: #fff0d9;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: flagWave 1.2s ease-in-out infinite alternate;
+}
+
+.boat-radar {
+  fill: #e8f4ed;
+  stroke: #566a66;
+  stroke-width: 1;
+}
+
+.boat-rail,
+.boat-rail-top {
+  stroke: #f8fbf5;
+  stroke-width: 2;
+}
+
+.boat-rod {
+  fill: none;
+  stroke: #273f46;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.boat-reel {
+  fill: #d9e3dd;
+  stroke: #465e60;
+  stroke-width: 1.5;
+}
+
+.boat-fishing-line,
+.boat-hook-line {
+  fill: none;
+  stroke: #f2f7e9;
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: lineSway 3.2s ease-in-out infinite;
+}
+
+.boat-hook {
+  fill: none;
+  stroke: #e4ecee;
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transform-box: fill-box;
+  transform-origin: top center;
+  animation: hookSwing 1.5s ease-in-out infinite;
+}
+
+.boat-life-ring {
+  fill: #f7f5e8;
+  stroke: #e26449;
+  stroke-width: 3;
+}
+
+.footer-container,
+.footer-bottom {
+  position: relative;
+  z-index: 5;
+}
+
+.underwater-scene {
+  position: absolute;
+  z-index: 2;
+  inset: 125px 0 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.sunbeams,
+.caustics {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sunbeams {
+  opacity: .34;
+  background: repeating-linear-gradient(
+    108deg,
+    transparent 0 9%,
+    rgba(135, 231, 220, .16) 10%,
+    rgba(135, 231, 220, .035) 13%,
+    transparent 20%
+  );
+  transform-origin: 50% 0;
+  animation: beamShimmer 13s ease-in-out infinite alternate;
+}
+
+.caustics {
+  top: -18%;
+  opacity: .19;
+  background:
+    repeating-radial-gradient(ellipse at 42% 2%, transparent 0 38px, rgba(109, 218, 210, .18) 41px 43px, transparent 47px 76px);
+  filter: blur(7px);
+  animation: causticDrift 18s ease-in-out infinite alternate;
+}
+
+.fish-school {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  opacity: .25;
+}
+
+.fish-school-one {
+  top: 56%;
+}
+
+.fish-school-two {
+  top: 70%;
+  opacity: .18;
+}
+
+.fish-track {
+  display: flex;
+  width: 200%;
+  animation: fishSwim 22s linear infinite;
+  will-change: transform;
+}
+
+.fish-school-two .fish-track {
+  animation-name: fishSwimReverse;
+  animation-duration: 29s;
+}
+
+.fish-track svg {
+  display: block;
+  flex: 0 0 50%;
+  width: 50%;
+  height: clamp(60px, 8vw, 96px);
+  overflow: visible;
+}
+
+.fish-shape {
+  fill: #a7e5d6;
+  stroke: rgba(215, 255, 242, .35);
+  stroke-width: 1;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: fishFlutter 1.8s ease-in-out infinite alternate;
+}
+
+.fish-shape circle {
+  fill: #dff9e7;
+  stroke: none;
+}
+
+.fish-shape:nth-child(even) {
+  animation-delay: -1.4s;
+}
+
+.fish-large { opacity: .85; }
+.fish-medium { opacity: .72; }
+.fish-small { opacity: .55; }
+
+.bubbles {
+  position: absolute;
+  inset: 0;
+}
+
+.bubbles span {
+  position: absolute;
+  left: var(--bubble-x);
+  bottom: -24px;
+  width: var(--bubble-size);
+  height: var(--bubble-size);
+  border: 1px solid rgba(187, 241, 238, .52);
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 28%, rgba(226, 255, 246, .42), rgba(118, 212, 216, .08) 60%, transparent 72%);
+  box-shadow: inset 0 0 5px rgba(188, 240, 233, .19);
+  opacity: 0;
+  animation: bubbleRise var(--bubble-duration) linear var(--bubble-delay) infinite;
+}
+
+.bubbles span:nth-child(1) { --bubble-x: 7%; --bubble-size: 9px; --bubble-duration: 9s; --bubble-delay: -5s; }
+.bubbles span:nth-child(2) { --bubble-x: 12%; --bubble-size: 15px; --bubble-duration: 12s; --bubble-delay: -10s; }
+.bubbles span:nth-child(3) { --bubble-x: 19%; --bubble-size: 6px; --bubble-duration: 8s; --bubble-delay: -3s; }
+.bubbles span:nth-child(4) { --bubble-x: 31%; --bubble-size: 12px; --bubble-duration: 11s; --bubble-delay: -8s; }
+.bubbles span:nth-child(5) { --bubble-x: 44%; --bubble-size: 7px; --bubble-duration: 10s; --bubble-delay: -2s; }
+.bubbles span:nth-child(6) { --bubble-x: 57%; --bubble-size: 17px; --bubble-duration: 13s; --bubble-delay: -11s; }
+.bubbles span:nth-child(7) { --bubble-x: 66%; --bubble-size: 8px; --bubble-duration: 9s; --bubble-delay: -6s; }
+.bubbles span:nth-child(8) { --bubble-x: 73%; --bubble-size: 11px; --bubble-duration: 12s; --bubble-delay: -4s; }
+.bubbles span:nth-child(9) { --bubble-x: 81%; --bubble-size: 6px; --bubble-duration: 8s; --bubble-delay: -7s; }
+.bubbles span:nth-child(10) { --bubble-x: 88%; --bubble-size: 14px; --bubble-duration: 11s; --bubble-delay: -9s; }
+.bubbles span:nth-child(11) { --bubble-x: 94%; --bubble-size: 8px; --bubble-duration: 10s; --bubble-delay: -1s; }
+.bubbles span:nth-child(12) { --bubble-x: 39%; --bubble-size: 5px; --bubble-duration: 9s; --bubble-delay: -6s; }
+
+.coral,
+.seaweed {
+  position: absolute;
+  bottom: -8px;
+  height: clamp(155px, 28vw, 280px);
+  overflow: visible;
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  pointer-events: none;
+}
+
+.coral {
+  width: clamp(180px, 30vw, 320px);
+  stroke: rgba(112, 203, 187, .5);
+  stroke-width: 9;
+  transform-origin: 50% 100%;
+  animation: coralSway 6s ease-in-out infinite alternate;
+}
+
+.coral-detail {
+  stroke: rgba(144, 225, 203, .45);
+  stroke-width: 4;
+}
+
+.coral-left {
+  left: -12px;
+}
+
+.coral-right {
+  right: -12px;
+  animation-delay: -3s;
+}
+
+.seaweed {
+  width: clamp(100px, 16vw, 175px);
+  stroke: rgba(90, 187, 174, .38);
+  stroke-width: 7;
+  transform-origin: 50% 100%;
+  animation: seaweedSway 4.8s ease-in-out infinite alternate;
+}
+
+.seaweed-left {
+  left: 3%;
+  animation-delay: -1.5s;
+}
+
+.seaweed-right {
+  right: 3%;
+  animation-delay: -3.2s;
+}
+
+@keyframes waveDriftBack {
+  from { transform: translateX(-1.5%) translateY(2px) scaleY(0.96); }
+  to { transform: translateX(1.5%) translateY(-3px) scaleY(1.04); }
+}
+
+@keyframes waveDriftFront {
+  from { transform: translateX(2%) translateY(3px) scaleY(1); }
+  to { transform: translateX(-2%) translateY(-2px) scaleY(0.94); }
+}
+
+@keyframes boatRoute {
+  0% { transform: translateX(0); }
+  43% { transform: translateX(100%); }
+  50% { transform: translateX(100%); }
+  93% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+
+@keyframes boatBob {
+  0%, 100% { transform: translate3d(0, 2px, 0) rotate(-1.5deg); }
+  40% { transform: translate3d(0, -5px, 0) rotate(1.4deg); }
+  72% { transform: translate3d(0, 1px, 0) rotate(-.8deg); }
+}
+
+@keyframes boatDirection {
+  0%, 43% { transform: perspective(500px) rotateY(0deg); }
+  47%, 93% { transform: perspective(500px) rotateY(180deg); }
+  97%, 100% { transform: perspective(500px) rotateY(360deg); }
+}
+
+@keyframes lineSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.8deg); }
+}
+
+@keyframes hookSwing {
+  0%, 100% { rotate: -5deg; }
+  50% { rotate: 5deg; }
+}
+
+@keyframes foamDrift {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -74; }
+}
+
+@keyframes beamShimmer {
+  from { opacity: .22; transform: skewX(-4deg) translateX(-1%); }
+  to { opacity: .42; transform: skewX(4deg) translateX(1%); }
+}
+
+@keyframes causticDrift {
+  from { transform: skewX(-2deg) translate3d(-1%, 0, 0); }
+  to { transform: skewX(2deg) translate3d(1%, 2%, 0); }
+}
+
+@keyframes fishSwim {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes fishSwimReverse {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes fishFlutter {
+  from { transform: translateY(-3px) rotate(-1.2deg) scale(.98); }
+  to { transform: translateY(3px) rotate(1.2deg) scale(1.02); }
+}
+
+@keyframes bubbleRise {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(.8); }
+  12% { opacity: .55; }
+  78% { opacity: .42; }
+  100% { opacity: 0; transform: translate3d(18px, -110vh, 0) scale(1.1); }
+}
+
+@keyframes coralSway {
+  from { transform: rotate(-1deg); }
+  to { transform: rotate(1.2deg); }
+}
+
+@keyframes seaweedSway {
+  from { transform: rotate(-2.5deg); }
+  to { transform: rotate(2.5deg); }
+}
+
+@keyframes flagWave {
+  from { transform: skewY(-5deg) scaleX(0.94); }
+  to { transform: skewY(5deg) scaleX(1.04); }
+}
+
+@keyframes wakeMove {
+  0%, 100% { opacity: 0.45; transform: translateX(0) rotate(-8deg) scaleX(0.85); }
+  50% { opacity: 0.9; transform: translateX(-5px) rotate(-8deg) scaleX(1); }
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.footer-col {
+  flex: 1 1 190px;
+  min-width: 0;
+}
+
+.footer-col.about {
+  flex-grow: 1.35;
+}
+
+.footer-logo {
+  font-size: 25px;
+  font-weight: bold;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-logo img {
+  width: 78px;
+  height: 78px;
+  object-fit: contain;
+}
+
+.footer-desc {
+  margin-top: 10px;
+  color: #e4f3f4;
+  line-height: 1.8;
+  font-size: 15px;
+}
+
+.footer-title {
+  font-size: 19px;
+  color: #fff;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  position: relative;
+  font-weight: 600;
+}
+
+.footer-title i {
+  margin-inline-end: 8px;
+  color: #65ead5;
+}
+
+.footer-title::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  inset-inline-start: 0;
+  width: 38px;
+  height: 2px;
+  border-radius: 2px;
+  background: #45d6c3;
+}
+
+.footer-col a {
+  display: block;
+  color: #d6edef;
+  margin-bottom: 8px;
+  font-size: 16px;
+  text-decoration: none;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.footer-col p {
+  color: #d6edef;
+  font-size: 16px;
+}
+
+.footer-col a:hover {
+  color: #65ead5;
+  transform: translateX(5px) translateY(-1px);
+}
+
+.social-icons {
+  margin-top: 15px;
+  display: flex;
+  gap: 12px;
+}
+
+.social-icons a {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  color: #b7dadd;
+  font-size: 20px;
+  border: 1px solid rgba(183, 218, 221, .45);
+  border-radius: 50%;
+  transition: color 0.3s, transform 0.3s;
+}
+
+.social-icons a:hover {
+  color: #65ead5;
+  transform: translateY(-3px) scale(1.08);
+}
+
+.footer-bottom {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 30px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(183, 218, 221, 0.22);
+  font-size: 14px;
+  color: #b7dadd;
+}
+
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: #fff;
+  font-weight: 700;
+}
+
+.footer-brand i,
+.footer-contact p i,
+.footer-phone i {
+  color: #65ead5;
+}
+
+.footer-contact p,
+.footer-phone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer-contact p {
+  margin-bottom: 12px;
+}
+
+.footer-phone {
+  width: fit-content;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding-top: 115px;
+  }
+
+  .footer::before {
+    inset-block-start: 105px;
+  }
+
+  .footer-sea {
+    height: 105px;
+  }
+
+  .underwater-scene {
+    inset-block-start: 105px;
+  }
+
+  .sea-waves {
+    height: 78px;
+  }
+
+  .boat-route {
+    --boat-width: 122px;
+    left: 12px;
+    width: calc(100% - var(--boat-width) - 24px);
+  }
+
+  .fishing-boat {
+    height: 82px;
+  }
+
+  .footer-row {
+    flex-direction: column;
+    text-align: center;
+    gap: 32px;
+  }
+
+  .footer-col {
+    flex-basis: auto;
+  }
+
+  .footer-logo {
+    justify-content: center;
+  }
+
+  .footer-title::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  .footer-contact p,
+  .footer-phone {
+    justify-content: center;
+    margin-inline: auto;
+  }
+
+  .social-icons {
+    justify-content: center;
+  }
+}
+@media (max-width: 480px) {
+  .footer {
+    padding: 108px 0 15px;
+  }
+
+  .footer-logo {
+    font-size: 23px;
+    gap: 10px;
+  }
+
+  .footer-logo img {
+    width: 76px;
+    height: 76px;
+  }
+
+  .footer-desc {
+    font-size: 17px;
+    line-height: 1.8;
+  }
+
+  .footer-title {
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+
+  .footer-col a {
+    font-size: 17px;
+    margin-bottom: 10px;
+  }
+
+  .footer-col p {
+    font-size: 16px;
+  }
+
+  .social-icons a {
+    width: 48px;
+    height: 48px;
+    font-size: 21px;
+  }
+
+  .footer-bottom {
+    font-size: 14px;
+    margin-top: 26px;
+    padding: 18px 16px 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .sea-waves-sky,
+  .sea-waves-back,
+  .sea-waves-middle,
+  .sea-waves-front,
+  .wave-foam,
+  .boat-route,
+  .fishing-boat,
+  .boat-facing,
+  .boat-flag,
+  .boat-wake,
+  .boat-hook,
+  .underwater-scene * {
+    animation: none;
+  }
+}

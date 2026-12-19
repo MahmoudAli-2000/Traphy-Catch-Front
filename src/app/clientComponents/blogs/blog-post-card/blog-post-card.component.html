@@ -1,0 +1,27 @@
+<a class="fishing-blog-card" [routerLink]="['/blogs', post.slug]">
+  <article>
+    <div class="fishing-blog-card__image">
+      <img [src]="post.image" [alt]="post.imageAltKey | t" loading="lazy" decoding="async">
+      <span class="fishing-blog-card__category">
+        <i class="fa-solid fa-fish-fins" aria-hidden="true"></i>
+        {{ post.categoryKey | t }}
+      </span>
+      <span class="fishing-blog-card__watermark" aria-hidden="true">
+        <i class="fa-solid fa-water"></i>
+      </span>
+    </div>
+
+    <div class="fishing-blog-card__content">
+      <span class="fishing-blog-card__reading-time">
+        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+        {{ 'BLOGS.READ_TIME' | t }}
+      </span>
+      <h2>{{ post.titleKey | t }}</h2>
+      <p>{{ post.excerptKey | t }}</p>
+      <span class="fishing-blog-card__read-more">
+        {{ 'BLOGS.READ_MORE' | t }}
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </span>
+    </div>
+  </article>
+</a>

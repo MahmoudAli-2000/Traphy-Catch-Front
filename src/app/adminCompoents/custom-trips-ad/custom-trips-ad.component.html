@@ -1,0 +1,115 @@
+<section class="requests-page" [attr.dir]="language() === 'ar' ? 'rtl' : 'ltr'">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow"><i class="fa-solid fa-fish-fins"></i> {{ 'CUSTOM_TRIP_ADMIN.KICKER' | t }}</span>
+      <h1>{{ 'CUSTOM_TRIP_ADMIN.TITLE' | t }}</h1>
+      <p>{{ 'CUSTOM_TRIP_ADMIN.SUBTITLE' | t }}</p>
+    </div>
+    <div class="request-count">
+      <i class="fa-solid fa-water"></i>
+      <span><strong>{{ totalCount }}</strong>{{ 'CUSTOM_TRIP_ADMIN.REQUESTS' | t }}</span>
+    </div>
+  </header>
+
+  <form class="search-bar" (ngSubmit)="search()">
+    <label class="search-field">
+      <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+      <input type="search" name="search" [(ngModel)]="searchTerm" [placeholder]="'CUSTOM_TRIP_ADMIN.SEARCH_PLACEHOLDER' | t">
+    </label>
+    <button type="submit">{{ 'CUSTOM_TRIP_ADMIN.SEARCH' | t }}</button>
+  </form>
+
+  <div class="request-list">
+    @if (isLoading()) {
+      <div class="state-card"><i class="fa-solid fa-spinner fa-spin"></i>{{ 'CUSTOM_TRIP_ADMIN.LOADING' | t }}</div>
+    } @else if (trips().length === 0) {
+      <div class="state-card empty-state">
+        <i class="fa-solid fa-fish"></i>
+        <strong>{{ 'CUSTOM_TRIP_ADMIN.EMPTY_TITLE' | t }}</strong>
+        <span>{{ 'CUSTOM_TRIP_ADMIN.EMPTY_TEXT' | t }}</span>
+      </div>
+    } @else {
+      <div class="request-row table-heading">
+        <span>{{ 'CUSTOM_TRIP_ADMIN.ID' | t }}</span>
+        <span>{{ 'CUSTOM_TRIP_ADMIN.GUEST' | t }}</span>
+        <span>{{ 'CUSTOM_TRIP_ADMIN.TRIP_DATES' | t }}</span>
+        <span>{{ 'CUSTOM_TRIP_ADMIN.GUESTS' | t }}</span>
+        <span>{{ 'CUSTOM_TRIP_ADMIN.CREATED' | t }}</span>
+        <span>{{ 'CUSTOM_TRIP_ADMIN.ACTIONS' | t }}</span>
+      </div>
+      @for (trip of trips(); track trip.id) {
+        <article class="request-row">
+          <span class="request-id">#{{ trip.id }}</span>
+          <div class="guest-cell">
+            <strong>{{ trip.fullName }}</strong>
+            <a [href]="'mailto:' + trip.emailAddress">{{ trip.emailAddress }}</a>
+          </div>
+          <div class="date-cell">
+            <span><i class="fa-regular fa-calendar"></i>{{ trip.arrivalDate | date:'mediumDate' }}</span>
+            <span><i class="fa-solid fa-arrow-right"></i>{{ trip.departureDate | date:'mediumDate' }}</span>
+          </div>
+          <span class="guest-count"><i class="fa-solid fa-people-group"></i>{{ trip.adults12Plus + trip.children6Plus + trip.children2Plus + trip.infants }}</span>
+          <span class="created-date">{{ trip.createdAt | date:'mediumDate' }}</span>
+          <div class="row-actions">
+            <button type="button" class="view-action" (click)="openPanel(trip)" [attr.aria-label]="'CUSTOM_TRIP_ADMIN.VIEW' | t">
+              <i class="fa-solid fa-eye"></i>
+            </button>
+            <button type="button" class="delete-action" (click)="removeTrip(trip)" [attr.aria-label]="'CUSTOM_TRIP_ADMIN.DELETE' | t">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </article>
+      }
+    }
+  </div>
+
+  @if (totalPages.length > 1) {
+    <nav class="pagination" [attr.aria-label]="'CUSTOM_TRIP_ADMIN.PAGINATION' | t">
+      <button type="button" [disabled]="pageIndex === 1" (click)="changePage(pageIndex - 1)" [attr.aria-label]="'CUSTOM_TRIP_ADMIN.PREVIOUS' | t">
+        <i class="fa-solid fa-chevron-left"></i>
+      </button>
+      @for (page of totalPages; track page) {
+        <button type="button" [class.active]="pageIndex === page" (click)="changePage(page)">{{ page }}</button>
+      }
+      <button type="button" [disabled]="pageIndex === totalPages.length" (click)="changePage(pageIndex + 1)" [attr.aria-label]="'CUSTOM_TRIP_ADMIN.NEXT' | t">
+        <i class="fa-solid fa-chevron-right"></i>
+      </button>
+    </nav>
+  }
+
+  <div class="panel-overlay" [class.active]="selectedTrip() !== null" (click)="closePanel()"></div>
+  <aside class="details-panel" [class.active]="selectedTrip() !== null" [attr.aria-hidden]="selectedTrip() === null">
+    <div class="panel-heading">
+      <div><i class="fa-solid fa-fish-fins"></i><h2>{{ 'CUSTOM_TRIP_ADMIN.DETAILS' | t }}</h2></div>
+      <button type="button" (click)="closePanel()" [attr.aria-label]="'CUSTOM_TRIP_ADMIN.CLOSE' | t"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    @if (selectedTrip(); as trip) {
+      <div class="panel-body">
+        @if (isDetailsLoading()) {
+          <div class="panel-loading"><i class="fa-solid fa-spinner fa-spin"></i>{{ 'CUSTOM_TRIP_ADMIN.LOADING_DETAILS' | t }}</div>
+        }
+        <div class="panel-guest">
+          <span><i class="fa-solid fa-user"></i></span>
+          <div><strong>{{ trip.fullName }}</strong><a [href]="'mailto:' + trip.emailAddress">{{ trip.emailAddress }}</a><a [href]="'tel:' + trip.phoneNumber">{{ trip.phoneNumber }}</a></div>
+        </div>
+        <h3>{{ 'CUSTOM_TRIP_ADMIN.TRIP_DETAILS' | t }}</h3>
+        <dl class="details-grid">
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.ARRIVAL' | t }}</dt><dd>{{ trip.arrivalDate | date:'mediumDate' }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.DEPARTURE' | t }}</dt><dd>{{ trip.departureDate | date:'mediumDate' }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.DURATION' | t }}</dt><dd>{{ trip.tourDuration }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.ACCOMMODATION' | t }}</dt><dd>{{ trip.accommodationType }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.ADULTS' | t }}</dt><dd>{{ trip.adults12Plus }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.CHILDREN_6' | t }}</dt><dd>{{ trip.children6Plus }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.CHILDREN_2' | t }}</dt><dd>{{ trip.children2Plus }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.INFANTS' | t }}</dt><dd>{{ trip.infants }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.SUBJECT' | t }}</dt><dd>{{ trip.subject }}</dd></div>
+          <div><dt>{{ 'CUSTOM_TRIP_ADMIN.CREATED' | t }}</dt><dd>{{ trip.createdAt | date:'medium' }}</dd></div>
+        </dl>
+        <div class="message-card"><strong>{{ 'CUSTOM_TRIP_ADMIN.MESSAGE' | t }}</strong><p>{{ trip.message }}</p></div>
+        <button type="button" class="panel-delete" (click)="removeTrip(trip)">
+          <i class="fa-solid fa-trash"></i>{{ 'CUSTOM_TRIP_ADMIN.DELETE' | t }}
+        </button>
+      </div>
+    }
+  </aside>
+</section>

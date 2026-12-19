@@ -1,0 +1,170 @@
+<nav class="main-nav" 
+[class.scrolled]="isScrolled" 
+[class.light]="!isScrolled"
+[class.hide-on-mobile]="isOffcanvasOpen">
+    <div class="container nav-container">
+      <!-- الشعار -->
+      <a class="logo" routerLink="/">
+        <img src="assets/images/TrophyLogo.gif" alt="Trophy Catch logo" />
+      </a>
+  
+      <!-- القائمة في الوسط -->
+      <ul class="nav-links">
+        <li><a routerLink="/"routerLinkActive="active-link">{{ 'NAV.HOME' | t }}</a></li>
+        <li>
+          <a [routerLink]="['/categrytourDetail', 'fishing-trip']">
+            {{ 'CATEGORIES.SEA_TRIPS' | t }}
+          </a>
+        </li>
+        
+        <li><a routerLink="/blogs"routerLinkActive="active-link">{{ 'NAV.BLOGS' | t }}</a></li>
+        <li><a routerLink="/gallery" routerLinkActive="active-link">{{ 'NAV.GALLERY' | t }}</a></li>
+        <li><a routerLink="/reviews"routerLinkActive="active-link">{{ 'NAV.REVIEWS' | t }}</a></li>
+        <li><a routerLink="/custom-trip" routerLinkActive="active-link">{{ 'NAV.CUSTOM_TRIP' | t }}</a></li>
+        <li><a routerLink="/about"routerLinkActive="active-link">{{ 'NAV.ABOUT' | t }}</a></li>
+      </ul>
+      <div class="language-switcher">
+        <button class="lang-btn" type="button" (click)="changeLang('en')" aria-label="Switch to English">
+          <img src="assets/images/brith.png" alt="English">
+        </button>
+        <button class="lang-btn" type="button" (click)="changeLang('de')" aria-label="Switch to German">
+          <img src="assets/images/german.jpg" alt="German">
+        </button>
+        <button class="lang-btn" type="button" (click)="changeLang('nl')" aria-label="Switch to Dutch">
+          <img src="../../../assets/images/hlind.jpg" alt="Dutch">
+        </button>
+        <button class="lang-btn" type="button" (click)="changeLang('pl')" aria-label="Switch to Polish">
+          <img src="../../../assets/images/poland.png" alt="Polish">
+        </button>
+      </div>
+      
+      <!-- Social Icons على اليمين s-->
+      <div class="social-icons">
+        <a href="https://www.facebook.com/share/1FKRNRSED9/?mibextid=wwXIfr" class="social-icon" data-name="facebook" target="_blank" rel="noopener noreferrer" aria-label="Trophy Catch on Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+
+        <a href="https://www.instagram.com/trophycatchhurghada?hvrq=bWgyMmNoa2U5ZW8x" class="social-icon" data-name="instagram" aria-label="Trophy Catch Instagram" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.tiktok.com/@trophycatchhurghada?_r=1&_t=ZS-9CLDC2bvB9I" class="social-icon" data-name="tiktok" aria-label="Trophy Catch on TikTok" target="_blank" rel="noopener noreferrer">
+          <i class="fab fa-tiktok"></i>
+        </a>
+      </div>
+      <button
+        class="hamburger-btn"
+        type="button"
+        (click)="toggleOffcanvas()"
+        [class.active]="isOffcanvasOpen"
+        [attr.aria-expanded]="isOffcanvasOpen"
+        [attr.aria-label]="isOffcanvasOpen ? 'Close navigation menu' : 'Open navigation menu'"
+        aria-controls="site-mobile-menu">
+        <span class="menu-line line-one"></span>
+        <span class="menu-line line-two"></span>
+        <span class="menu-line line-three"></span>
+        <i class="fa-solid fa-fish fishing-mark" aria-hidden="true"></i>
+      </button>
+    
+    </div>
+  </nav>
+
+
+  <!-- Hamburger Button for Mobile -->
+
+<!-- Offcanvas Menu -->
+<!-- Overlay -->
+<div
+  class="offcanvas-overlay"
+  (click)="closeOffcanvas()"
+  [class.active]="isOffcanvasOpen">
+</div> 
+
+<div id="site-mobile-menu" class="offcanvas-menu" [class.active]="isOffcanvasOpen">
+  <div class="offcanvas-header">
+    <a class="logo" routerLink="/" (click)="closeOffcanvas()">
+      <img src="assets/images/TrophyLogo.gif" alt="Trophy Catch logo" />
+    </a>
+    <button class="close-btn" type="button" (click)="closeOffcanvas()" aria-label="Close navigation menu">
+      <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <ul class="offcanvas-links">
+    <li>
+      <a routerLink="/" routerLinkActive="active-link" (click)="closeOffcanvas()">
+        {{ 'NAV.HOME' | t }}
+      </a>
+    </li>
+    <li><a [routerLink]="['/categrytourDetail', 'fishing-trip']" (click)="closeOffcanvas()">{{ 'CATEGORIES.SEA_TRIPS' | t }}</a></li>
+
+    <li><a routerLink="/blogs" (click)="closeOffcanvas()">{{ 'NAV.BLOGS' | t }}</a></li>
+    <li><a routerLink="/gallery" (click)="closeOffcanvas()">{{ 'NAV.GALLERY' | t }}</a></li>
+    <li><a routerLink="/reviews" (click)="closeOffcanvas()">{{ 'NAV.REVIEWS' | t }}</a></li>
+    <li><a routerLink="/custom-trip" (click)="closeOffcanvas()">{{ 'NAV.CUSTOM_TRIP' | t }}</a></li>
+    <li><a routerLink="/about" (click)="closeOffcanvas()">{{ 'NAV.ABOUT' | t }}</a></li>
+  </ul>
+
+  <div class="language-switcher offcanvas-language" aria-label="Choose language">
+    <button class="lang-btn" type="button" (click)="changeLang('en')" aria-label="Switch to English">
+      <img src="assets/images/brith.png" alt="English">
+    </button>
+    <button class="lang-btn" type="button" (click)="changeLang('de')" aria-label="Switch to German">
+      <img src="assets/images/german.jpg" alt="German">
+    </button>
+    <button class="lang-btn" type="button" (click)="changeLang('nl')" aria-label="Switch to Dutch">
+      <img src="../../../assets/images/hlind.jpg" alt="Dutch">
+    </button>
+    <button class="lang-btn" type="button" (click)="changeLang('pl')" aria-label="Switch to Polish">
+      <img src="../../../assets/images/poland.png" alt="Polish">
+    </button>
+  </div>
+
+  <!-- Social Icons in Offcanvas -->
+  <div class="offcanvas-social">
+    <a href="https://www.facebook.com/share/1FKRNRSED9/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Trophy Catch on Facebook"><i class="fab fa-facebook-f"></i></a>
+
+    <a href="https://www.instagram.com/trophycatchhurghada?hvrq=bWgyMmNoa2U5ZW8x" class="social-icon" data-name="instagram" aria-label="Trophy Catch Instagram" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-instagram"></i>
+    </a>
+    <a href="https://www.tiktok.com/@trophycatchhurghada?_r=1&_t=ZS-9CLDC2bvB9I" class="social-icon" data-name="tiktok" aria-label="Trophy Catch on TikTok" target="_blank" rel="noopener noreferrer">
+      <i class="fab fa-tiktok"></i>
+    </a>
+  </div>
+  <svg class="offcanvas-wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="offcanvas-wave-sky" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8ce8ff"></stop>
+        <stop offset="1" stop-color="#37b8f4"></stop>
+      </linearGradient>
+      <linearGradient id="offcanvas-wave-blue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#45c5ff"></stop>
+        <stop offset="1" stop-color="#167ed1"></stop>
+      </linearGradient>
+    </defs>
+    <path d="M-160 82 C20 35 160 118 350 78 C550 35 690 112 880 74 C1050 40 1170 78 1280 52 C1380 28 1490 55 1600 40 V140 H-160 Z" fill="url(#offcanvas-wave-sky)"></path>
+    <path d="M-160 108 C20 75 170 136 360 100 C560 64 700 132 890 96 C1060 64 1180 104 1280 80 C1390 55 1490 90 1600 65 V140 H-160 Z" fill="url(#offcanvas-wave-blue)"></path>
+    <g class="coral-reef">
+      <path d="M0 140 V125 L10 119 V101 L15 96 L20 101 V115 L28 110 V88 L34 82 L40 88 V108 L49 114 V140 Z"></path>
+      <path d="M48 140 V130 L58 123 V105 L64 99 L70 105 V120 L78 113 V91 L84 85 L90 91 V114 L99 120 V140 Z"></path>
+      <path d="M112 140 V126 L122 120 V102 L128 97 L134 102 V116 L142 111 V90 L148 84 L154 90 V112 L163 118 V140 Z"></path>
+      <path d="M1260 140 V128 L1270 121 V104 L1276 98 L1282 104 V118 L1290 112 V90 L1296 84 L1302 90 V113 L1311 119 V140 Z"></path>
+      <path d="M1320 140 V126 L1330 120 V101 L1336 95 L1342 101 V116 L1350 109 V86 L1356 80 L1362 86 V111 L1371 117 V140 Z"></path>
+      <path d="M1380 140 V129 L1390 122 V106 L1396 100 L1402 106 V118 L1410 113 V93 L1416 87 L1422 93 V115 L1431 121 V140 Z"></path>
+    </g>
+    <g class="menu-fish">
+      <animateTransform attributeName="transform" type="translate" from="-110 58" to="1550 58" dur="15s" repeatCount="indefinite"></animateTransform>
+      <path d="M20 15 C36 -1 65 -1 82 15 C65 31 36 31 20 15 Z"></path>
+      <path d="M23 15 L4 3 L4 27 Z"></path>
+      <path d="M47 4 L57 -3 L63 7 Z" class="fish-fin"></path>
+      <circle cx="70" cy="12" r="2" class="fish-eye"></circle>
+    </g>
+    <g class="menu-fish menu-fish-reverse">
+      <animateTransform attributeName="transform" type="translate" from="1550 91" to="-110 91" dur="19s" repeatCount="indefinite"></animateTransform>
+      <path d="M20 15 C36 -1 65 -1 82 15 C65 31 36 31 20 15 Z"></path>
+      <path d="M79 15 L98 3 L98 27 Z"></path>
+      <path d="M47 4 L57 -3 L63 7 Z" class="fish-fin"></path>
+      <circle cx="31" cy="12" r="2" class="fish-eye"></circle>
+    </g>
+  </svg>
+</div>
+

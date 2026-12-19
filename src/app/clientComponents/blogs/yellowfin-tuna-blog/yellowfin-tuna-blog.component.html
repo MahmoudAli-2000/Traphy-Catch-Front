@@ -1,0 +1,67 @@
+<main class="fishing-article-page" [attr.dir]="translations.lang() === 'ar' ? 'rtl' : 'ltr'">
+  <header class="fishing-article-hero">
+    <div class="fishing-article-hero__image">
+      <img [src]="imageUrl" [alt]="'BLOGS.ARTICLES.TUNA.IMAGE_ALT' | t" fetchpriority="high">
+    </div>
+    <div class="fishing-article-hero__shade"></div>
+    <div class="fishing-article-hero__content">
+      <h1>{{ 'BLOGS.ARTICLES.TUNA.TITLE' | t }}</h1>
+      <p>{{ 'BLOGS.ARTICLES.TUNA.EXCERPT' | t }}</p>
+      <span class="fishing-article-reading-time">
+        <i class="fa-regular fa-clock" aria-hidden="true"></i>
+        {{ 'BLOGS.READ_TIME' | t }}
+      </span>
+    </div>
+  </header>
+
+  <article class="fishing-article-content">
+    <div class="fishing-article-lead">
+      <span class="fishing-article-lead__icon"><i class="fa-solid fa-water" aria-hidden="true"></i></span>
+      <p>{{ 'BLOGS.ARTICLES.TUNA.INTRO' | t }}</p>
+    </div>
+
+    <section class="fishing-article-section">
+      <span class="fishing-article-section__icon"><i class="fa-solid fa-binoculars" aria-hidden="true"></i></span>
+      <div>
+        <h2>{{ 'BLOGS.ARTICLES.TUNA.TACTICS_TITLE' | t }}</h2>
+        <p>{{ 'BLOGS.ARTICLES.TUNA.TACTICS_TEXT' | t }}</p>
+      </div>
+    </section>
+
+    <section class="fishing-article-section">
+      <span class="fishing-article-section__icon"><i class="fa-solid fa-anchor" aria-hidden="true"></i></span>
+      <div>
+        <h2>{{ 'BLOGS.ARTICLES.TUNA.GEAR_TITLE' | t }}</h2>
+        <p>{{ 'BLOGS.ARTICLES.TUNA.GEAR_TEXT' | t }}</p>
+      </div>
+    </section>
+
+    <section class="fishing-article-section">
+      <span class="fishing-article-section__icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
+      <div>
+        <h2>{{ 'BLOGS.ARTICLES.TUNA.RESPONSIBLE_TITLE' | t }}</h2>
+        <p>{{ 'BLOGS.ARTICLES.TUNA.RESPONSIBLE_TEXT' | t }}</p>
+      </div>
+    </section>
+
+    <aside class="fishing-article-cta">
+      <div class="fishing-article-cta__message">
+        <i class="fa-solid fa-ship" aria-hidden="true"></i>
+        <h2>{{ 'BLOGS.CTA_TITLE' | t }}</h2>
+      </div>
+      <a routerLink="/custom-trip">
+        {{ 'BLOGS.CTA_BUTTON' | t }}
+        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+      </a>
+    </aside>
+
+    <p class="fishing-article-credit">
+      <i class="fa-regular fa-image" aria-hidden="true"></i>
+      <span>{{ 'BLOGS.PHOTO_CREDIT' | t }}</span>
+      <a href="https://commons.wikimedia.org/wiki/File:Yellowfin_Tuna_Catch.jpg" target="_blank" rel="noopener noreferrer">Finleybailis</a>
+      <span>· Wikimedia Commons ·</span>
+      <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a>
+      <span>({{ 'BLOGS.CROPPED' | t }})</span>
+    </p>
+  </article>
+</main>

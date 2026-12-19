@@ -1,0 +1,62 @@
+<div class="about-container">
+
+  <!-- ================= HERO ================= -->
+  <section class="about-hero">
+    <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.45 PM (1).jpeg" loading="lazy" [attr.alt]="'ABOUT_PAGE.IMAGE_ALT' | t">
+  </section>
+
+  <!-- ================= ABOUT CONTENT ================= -->
+<!-- ================= ABOUT CONTENT ================= -->
+<section class="about-content" >
+  <h2 class="section-title">{{ 'ABOUT_PAGE.TITLE' | t }}</h2>
+
+  <p class="about-text">
+    {{ 'ABOUT_PAGE.INTRO' | t }}
+  </p>
+
+  <p class="about-text">
+    {{ 'ABOUT_PAGE.DESCRIPTION' | t }}
+  </p>
+
+</section>
+
+<!-- ================= STATS ================= -->
+<section class="about-stats" #statsSection>
+  <div class="stat-box">
+    <i class="fas fa-fish"></i>
+    <h3>{{ fishingTripsCount() | number }}+</h3>
+    <p>{{ 'ABOUT_PAGE.FISHING_TRIPS' | t }}</p>
+  </div>
+
+  <div class="stat-box">
+    <i class="fas fa-users"></i>
+    <h3>{{ customersCount() >= 1000 ? (customersCount() / 1000 | number:'1.1-1') + 'K+' : (customersCount() | number) }}</h3>
+    <p>{{ 'ABOUT_PAGE.SATISFIED_CUSTOMERS' | t }}</p>
+  </div>
+</section>
+
+<!-- ================= ICONS / FEATURES ================= -->
+<section class="about-icons">
+  <div class="icon-box">
+    <i class="fas fa-water"></i>
+    <h3>{{ 'ABOUT_PAGE.FISHING_EXPERIENCE' | t }}</h3>
+    <p>{{ 'ABOUT_PAGE.FISHING_EXPERIENCE_DESC' | t }}</p>
+  </div>
+
+  <div class="icon-box">
+    <i class="fas fa-user-tie"></i>
+    <h3>{{ 'ABOUT_PAGE.PROFESSIONAL_CREW' | t }}</h3>
+    <p>{{ 'ABOUT_PAGE.PROFESSIONAL_CREW_DESC' | t }}</p>
+  </div>
+
+  <div class="icon-box">
+    <i class="fas fa-shield-alt"></i>
+    <h3>{{ 'ABOUT_PAGE.SAFE_ADVENTURES' | t }}</h3>
+    <p>{{ 'ABOUT_PAGE.SAFE_ADVENTURES_DESC' | t }}</p>
+  </div>
+</section>
+
+
+
+
+</div>

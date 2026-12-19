@@ -1,0 +1,94 @@
+<section class="fishing-reviews" aria-labelledby="fishing-reviews-title">
+  <svg class="review-wave-art" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 72 C180 24 300 108 480 70 C670 28 820 108 1010 67 C1190 29 1310 80 1440 48 V150 H0 Z"></path>
+    <path d="M0 105 C170 63 320 132 500 98 C680 64 820 132 1010 98 C1190 67 1310 110 1440 78 V150 H0 Z"></path>
+  </svg>
+  <svg class="review-hook-art" viewBox="0 0 120 230" aria-hidden="true">
+    <path class="review-fishing-line" d="M66 0 C62 43 70 72 65 104"></path>
+    <path class="review-float" d="M59 43 C58 34 74 34 73 43 L71 56 L61 56 Z"></path>
+    <path class="review-float-band" d="M60 48 H72"></path>
+    <path class="review-fishing-hook" d="M65 102 C70 139 66 174 43 188 C23 201 5 186 12 168 C17 154 33 151 42 160"></path>
+    <path class="review-hook-barb" d="M39 153 L45 163 L33 162"></path>
+    <circle class="review-bubble" cx="25" cy="59" r="4"></circle>
+    <circle class="review-bubble" cx="35" cy="43" r="2.5"></circle>
+    <path class="review-small-fish" d="M8 92 C16 84 28 84 36 92 C28 100 16 100 8 92 Z M9 92 L1 86 L1 98 Z"></path>
+  </svg>
+
+  <div class="container fishing-reviews-container">
+    <header class="fishing-reviews-heading">
+      <span class="fishing-reviews-eyebrow">
+        <i class="fa-solid fa-fish-fins" aria-hidden="true"></i>
+        {{ 'HOME_REVIEWS.EYEBROW' | t }}
+      </span>
+      <h2 id="fishing-reviews-title">{{ 'HOME_REVIEWS.TITLE' | t }}</h2>
+      <p>{{ 'HOME_REVIEWS.INTRO' | t }}</p>
+  
+    </header>
+
+    <div
+      class="fishing-review-carousel"
+      role="region"
+      [attr.aria-label]="'HOME_REVIEWS.CAROUSEL_LABEL' | t"
+      (mouseenter)="pauseRotation()"
+      (mouseleave)="resumeRotation()"
+      (focusin)="pauseRotation()"
+      (focusout)="resumeRotation($event)">
+      <article
+        *ngFor="let reviewKey of reviewKeys; let i = index"
+        class="fishing-review-card"
+        [class.active]="activeReviewIndex() === i"
+        [hidden]="activeReviewIndex() !== i"
+        [attr.aria-label]="('HOME_REVIEWS.REVIEW_NUMBER' | t) + ' ' + (i + 1)">
+        <div class="fishing-review-photo-wrap">
+          <img
+            class="fishing-review-photo"
+            [src]="reviewPhotos[i]"
+            [alt]="'HOME_REVIEWS.PHOTO_ALT' | t"
+            loading="lazy"
+            decoding="async"
+            referrerpolicy="no-referrer">
+        </div>
+
+        <div class="fishing-review-copy">
+          <div class="fishing-review-stars" [attr.aria-label]="'HOME_REVIEWS.FIVE_STARS' | t">
+            <i *ngFor="let star of reviewStars" class="fa-solid fa-star" aria-hidden="true"></i>
+          </div>
+          <blockquote>
+            “{{ ('HOME_REVIEWS.ITEMS.' + reviewKey + '.QUOTE') | t }}”
+          </blockquote>
+        </div>
+        <i class="fa-solid fa-quote-right fishing-review-quote-mark" aria-hidden="true"></i>
+      </article>
+
+      <div class="fishing-review-controls">
+        <button
+          class="fishing-review-arrow"
+          type="button"
+          (click)="showPrevious()"
+          [attr.aria-label]="'HOME_REVIEWS.PREVIOUS' | t">
+          <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+        </button>
+
+        <div class="fishing-review-dots" role="group" [attr.aria-label]="'HOME_REVIEWS.REVIEW_PAGINATION' | t">
+          <button
+            *ngFor="let reviewKey of reviewKeys; let i = index"
+            class="fishing-review-dot"
+            [class.active]="activeReviewIndex() === i"
+            [attr.aria-pressed]="activeReviewIndex() === i"
+            [attr.aria-label]="('HOME_REVIEWS.GO_TO_REVIEW' | t) + ' ' + (i + 1)"
+            type="button"
+            (click)="selectReview(i)">
+          </button>
+        </div>
+
+        <button
+          class="fishing-review-arrow"
+          type="button"
+          (click)="showNext()"
+          [attr.aria-label]="'HOME_REVIEWS.NEXT' | t">
+          <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>

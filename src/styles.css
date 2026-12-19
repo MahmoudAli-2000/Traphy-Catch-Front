@@ -1,0 +1,270 @@
+/* لو الصفحة دي مفعلة */
+body.nav-light .main-nav .nav-links a,
+body.nav-light .main-nav .logo,
+body.nav-light .main-nav .social-icons a {
+  color: #000 !important;
+}
+
+body.nav-light .main-nav .nav-links a:hover,
+body.nav-light .main-nav .social-icons a:hover {
+  color: #444 !important;
+}
+
+/* مع السحب يرجع للوضع الغامق */
+body.nav-light .main-nav.scrolled .nav-links a,
+body.nav-light .main-nav.scrolled .logo,
+body.nav-light .main-nav.scrolled .social-icons a {
+  color: #fff !important;
+}
+/* ====== NAV-LIGHT MODE (الصفحات اللي عايزاها الناف بار فاتح) ====== */
+
+/* اللينكات في الـ navbar */
+body.nav-light .main-nav .nav-links a {
+  color: #000 !important;
+}
+
+body.nav-light .main-nav .nav-links a:hover {
+  color: #555 !important;
+}
+
+/* الشعار */
+body.nav-light .main-nav .logo {
+  color: #000 !important;
+}
+
+body.nav-light .main-nav .logo img {
+  filter: none;
+}
+
+/* أيقونات السوشيال */
+body.nav-light .main-nav .social-icons a {
+  color: #000 !important;
+}
+
+/* عند الـ scroll يرجع كما كان */
+body.nav-light .main-nav.scrolled .nav-links a,
+body.nav-light .main-nav.scrolled .logo,
+body.nav-light .main-nav.scrolled .social-icons a {
+  color: #fff !important;
+}
+
+body.nav-light .main-nav.scrolled .dropdown-menu {
+  background: rgba(0,0,0,0.85) !important;
+}
+
+/* ====== DROP-DOWN FIX ====== */
+body.nav-light .dropdown-menu {
+  background: #ffffff !important;        /* خلي الباك جراوند أبيض */
+  border: 1px solid #ddd;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+}
+
+body.nav-light .dropdown-menu a {
+  color: #000 !important;                 /* خلي الخط أسود */
+  padding: 10px 18px;
+}
+
+body.nav-light .dropdown-menu a:hover {
+  background: #f0f0f0 !important;          /* Hover فاتح */
+  color: #000 !important;                  /* يفضل يبقى ثابت */
+  padding-left: 25px;
+}
+
+/* السهم أو الأيقونات لو موجوده */
+body.nav-light .dropdown-menu i {
+  color: #000 !important;
+}
+.pointer {
+  cursor: pointer;
+}
+
+:root {
+  --site-primary: #059ef7;
+  --site-primary-dark: #0786d1;
+  --site-primary-rgb: 5, 158, 247;
+}
+
+app-client-layout .main-nav .logo:hover,
+app-client-layout .main-nav .nav-links a:hover,
+app-client-layout .main-nav .nav-links a::after,
+app-client-layout .main-nav.light:not(.scrolled) .nav-links a:hover,
+app-client-layout .main-nav.light:not(.scrolled) .social-icons a:hover,
+app-client-layout .main-nav .dropdown-menu a:hover {
+  color: var(--site-primary) !important;
+}
+
+app-client-layout .main-nav .nav-links a::after {
+  background: var(--site-primary) !important;
+}
+
+app-client-layout .main-nav .dropdown-menu {
+  border-color: rgba(var(--site-primary-rgb), 0.25) !important;
+}
+
+app-client-layout .main-nav .social-icons a,
+app-client-layout .offcanvas-social a {
+  background: rgba(var(--site-primary-rgb), 0.18) !important;
+}
+
+app-client-layout .main-nav .social-icons a::before,
+app-client-layout .offcanvas-social a::before,
+app-client-layout .offcanvas-header .close-btn {
+  background: var(--site-primary) !important;
+}
+
+app-client-layout .main-nav .hamburger-btn {
+  background: radial-gradient(circle at 32% 25%, #1bafc3, var(--site-primary) 55%, #06445a) !important;
+  border-color: #e8c987 !important;
+  border-radius: 50% !important;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, .2), 0 4px 0 #031e2e, 0 8px 18px rgba(1, 25, 40, .35) !important;
+}
+
+app-client-layout .main-nav .hamburger-btn:hover {
+  background: radial-gradient(circle at 32% 25%, #29c8d0, var(--site-primary-dark) 55%, #075066) !important;
+  box-shadow: 0 6px 0 #056ca8, 0 11px 22px rgba(1, 25, 40, .4) !important;
+}
+
+app-client-layout .offcanvas-menu {
+  border-image: linear-gradient(45deg, var(--site-primary), #63c4ff, var(--site-primary)) 1 !important;
+}
+
+app-client-layout .offcanvas-header .logo:hover,
+app-client-layout .offcanvas-links a i,
+app-client-layout .offcanvas-dropdown .dropdown-toggle i {
+  color: var(--site-primary) !important;
+}
+
+app-client-layout .offcanvas-links > li:hover {
+  border-color: rgba(var(--site-primary-rgb), 0.35) !important;
+}
+
+app-client-layout .offcanvas-links a:hover {
+  background: rgba(var(--site-primary-rgb), 0.16) !important;
+  border-left-color: var(--site-primary) !important;
+}
+
+app-client-layout .offcanvas-menu::-webkit-scrollbar-thumb {
+  background: var(--site-primary) !important;
+}
+
+app-client-layout :is(.btn-primary, .btn-book, .btn-details, .btn-view, .about-btn, .experience-btn, .filter-btn.active) {
+  background: var(--site-primary) !important;
+  border-color: var(--site-primary) !important;
+}
+
+app-client-layout :is(.btn-primary, .btn-book, .btn-details, .btn-view, .about-btn, .experience-btn, .filter-btn.active):hover {
+  background: var(--site-primary-dark) !important;
+  border-color: var(--site-primary-dark) !important;
+}
+
+app-client-layout .text-primary,
+app-client-layout .spinner-border.text-primary {
+  color: var(--site-primary) !important;
+}
+
+/* =========================
+HERO TITLE CONTAINER
+========================= */
+.hero-info-new {
+max-width: 800px;
+margin: 0 auto;
+text-align: center;
+perspective: 1000px;
+overflow: hidden;
+}
+
+/* =========================
+WORD STYLE
+========================= */
+.hero-info-new .word {
+display: inline-block;
+font-size: 3.8rem;
+font-weight: 900;
+letter-spacing: 2px;
+transform-origin: center;
+will-change: transform, opacity;
+
+/* Gradient Text */
+background: linear-gradient(
+ 120deg,
+ #1e4f7a,
+ #059ef7,
+ #6fb7e3,
+ #9fd3ff,
+ #059ef7,
+ #1e4f7a
+);
+background-size: 400% 400%;
+-webkit-background-clip: text;
+-webkit-text-fill-color: transparent;
+
+/* Animations */
+animation:
+ heroRevealFromBottom 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+ gradientMoveStrong 4.5s ease-in-out infinite,
+ diamondSwing 4s ease-in-out infinite;
+
+/* 🔥 STAGGER (production safe) */
+animation-delay:
+ calc(var(--i) * 0.15s),
+ calc(1.4s + var(--i) * 0.15s),
+ calc(2s + var(--i) * 0.15s);
+
+filter: drop-shadow(0 8px 22px rgba(5, 158, 247, 0.45));
+}
+
+/* =========================
+KEYFRAMES
+========================= */
+
+/* 🔥 Reveal from bottom (cinematic) */
+@keyframes heroRevealFromBottom {
+0% {
+ opacity: 0;
+ transform: translateY(80px) scale(0.9);
+ filter: blur(8px);
+}
+60% {
+ opacity: 1;
+ transform: translateY(-6px) scale(1.03);
+ filter: blur(0);
+}
+100% {
+ transform: translateY(0) scale(1);
+}
+}
+
+/* Gradient animation */
+@keyframes gradientMoveStrong {
+0% { background-position: 0% 50%; }
+50% { background-position: 100% 50%; }
+100% { background-position: 0% 50%; }
+}
+
+/* Subtle swing (continuous) */
+@keyframes diamondSwing {
+0%, 100% {
+ transform: rotate(0deg) translateY(0);
+}
+20% {
+ transform: rotate(3deg) translateY(-5px);
+}
+50% {
+ transform: rotate(0deg) translateY(3px);
+}
+80% {
+ transform: rotate(-3deg) translateY(-5px);
+}
+}
+
+html.fishing-scrollbar-active,
+html.fishing-scrollbar-active body {
+  scrollbar-width: none;
+}
+
+html.fishing-scrollbar-active::-webkit-scrollbar,
+html.fishing-scrollbar-active body::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}

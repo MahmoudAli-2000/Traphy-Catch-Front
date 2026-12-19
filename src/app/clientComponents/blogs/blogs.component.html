@@ -1,0 +1,22 @@
+<main class="fishing-blogs-page" [attr.dir]="translations.lang() === 'ar' ? 'rtl' : 'ltr'">
+  <header class="fishing-blogs-hero">
+    <img class="fishing-blogs-hero__image" [src]="heroImage" [alt]="'BLOGS.HERO_ALT' | t" fetchpriority="high">
+    <div class="fishing-blogs-hero__shade"></div>
+    <span class="fishing-blogs-hero__reef-mark" aria-hidden="true">
+      <i class="fa-solid fa-fish-fins"></i>
+    </span>
+    <div class="fishing-blogs-hero__content">
+      <p class="fishing-blogs-hero__kicker">
+        <i class="fa-solid fa-anchor" aria-hidden="true"></i>
+        {{ 'BLOGS.KICKER' | t }}
+      </p>
+      <h1 id="fishing-blogs-title">{{ 'BLOGS.TITLE' | t }}</h1>
+      <p class="fishing-blogs-hero__subtitle">{{ 'BLOGS.SUBTITLE' | t }}</p>
+      <span class="fishing-blogs-hero__rope" aria-hidden="true"></span>
+    </div>
+  </header>
+
+  <section class="fishing-blogs-grid" aria-labelledby="fishing-blogs-title">
+    <app-blog-post-card *ngFor="let blog of blogs" [post]="blog"></app-blog-post-card>
+  </section>
+</main>

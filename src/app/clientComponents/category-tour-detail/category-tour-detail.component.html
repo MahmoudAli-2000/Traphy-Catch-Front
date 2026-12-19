@@ -1,0 +1,175 @@
+<!-- ====== Enhanced Category Hero Section ====== -->
+<section class="category-hero-section-new">
+  <div class="hero-img-wrapper-new">
+    <img
+      [src]="DetailedCategoryTour()?.imageCover"
+      [alt]="DetailedCategoryTour()?.titles"
+      class="hero-img-new"
+    />
+  </div>
+
+  <div class="hero-info-new container">
+    <h1 class="hero-title-new">
+      {{ DetailedCategoryTour()?.titles }}
+    </h1>
+
+    <p class="hero-desc-new">
+      {{ DetailedCategoryTour()?.descriptions }}
+    </p>
+  </div>
+</section>
+
+
+
+
+<!-- ====== Enhanced Tours Listing Section ====== -->
+<section class="tours-section py-5">
+  <div class="container">
+
+    <div class="section-intro text-center mb-5 diamond-motion">
+      <span class="section-badge">
+        <i class="fa-solid fa-compass"></i>
+        {{ 'SECTION.DISCOVER_JOURNEY' | t }}      </span>
+    
+      <h2 class="main-section-title">
+         <span> {{ 'SECTION.EXPLORE_TOURS' | t }}</span>
+      </h2>
+    
+      <p class="section-desc">
+        {{ 'SECTION.DESC' | t }}
+      </p>
+    </div>
+    
+    
+
+    <div class="row g-4">
+
+      @for (tour of DetailedCategoryTour()?.tours; track tour.id) {
+        <div class="col-md-6 col-lg-4">
+          <div class="tour-card-advanced">
+            <span class="tour-hook-hole" aria-hidden="true"></span>
+            <svg class="tour-hook-art" viewBox="0 0 100 180" aria-hidden="true">
+              <path class="tour-hook-rope" d="M50 0 C47 13 54 21 50 34 C47 43 53 49 50 58" />
+              <path class="tour-hook-rope-twist" d="M48 4 L52 8 M48 15 L52 19 M48 27 L52 31 M48 39 L52 43" />
+              <path class="tour-hook-knot" d="M50 32 C39 35 42 43 50 45 C58 47 59 53 50 58 C41 55 42 49 50 45 C59 42 59 36 50 32 Z" />
+              <ellipse class="tour-hook-eye" cx="50" cy="60" rx="8" ry="10" />
+              <path class="tour-hook-metal" d="M50 69 C51 84 63 96 63 111 C63 127 54 138 42 140 C29 142 21 132 26 122 C30 114 37 112 45 117" />
+              <path class="tour-hook-barb" d="M39 108 L46 118 L36 115" />
+            </svg>
+            <svg class="tour-rope-art tour-rope-art-top" viewBox="0 0 140 120" aria-hidden="true">
+              <path class="tour-rope-base" d="M18 5 C35 23 55 10 69 29 C81 46 102 37 113 54 C122 68 116 84 132 101" />
+              <path class="tour-rope-braid" d="M18 5 C35 23 55 10 69 29 C81 46 102 37 113 54 C122 68 116 84 132 101" />
+              <path class="tour-rope-highlight" d="M18 5 C35 23 55 10 69 29 C81 46 102 37 113 54 C122 68 116 84 132 101" />
+            </svg>
+            <svg class="tour-rope-art tour-rope-art-bottom" viewBox="0 0 120 100" aria-hidden="true">
+              <path class="tour-rope-base" d="M5 5 C18 23 4 41 18 58 C30 74 47 64 58 83 C64 92 77 91 93 94" />
+              <path class="tour-rope-braid" d="M5 5 C18 23 4 41 18 58 C30 74 47 64 58 83 C64 92 77 91 93 94" />
+              <path class="tour-rope-highlight" d="M5 5 C18 23 4 41 18 58 C30 74 47 64 58 83 C64 92 77 91 93 94" />
+            </svg>
+            <svg class="tour-hook-art-bottom" viewBox="0 0 80 130" aria-hidden="true">
+              <path class="tour-bottom-hook-line" d="M43 0 C39 18 48 28 44 43" />
+              <ellipse class="tour-bottom-hook-eye" cx="43" cy="49" rx="8" ry="10" />
+              <path class="tour-bottom-hook-metal" d="M43 58 C42 74 55 84 55 98 C55 114 45 124 32 123 C19 122 15 111 21 101 C25 95 32 93 39 98" />
+              <path class="tour-bottom-hook-barb" d="M33 88 L40 99 L30 96" />
+            </svg>
+    
+            <!-- Image -->
+            <div class="tour-image-wrapper">
+    
+              <img
+                [src]="tour.imageCover"
+                loading="lazy"
+                class="tour-img pointer"
+                [alt]="tour.titles"
+                [routerLink]="['/tourDetail', tour.slug]"
+              />
+    
+              <!-- Image Overlay -->
+              <div class="image-overlay"></div>
+    
+              <!-- Floating Labels -->
+              <div class="floating-labels">
+                <span class="f-label duration">
+                  <i class="fas fa-clock"></i> {{ tour.duration }} h
+                </span>
+    
+                <div class="price-pair" aria-label="Tour prices">
+                  @if (tour.priceDollar != null) {
+                    <span class="price-option price-usd">
+                      <span class="currency-icon" aria-hidden="true">
+                        <i class="fa-solid fa-dollar-sign"></i>
+                      </span>
+                      <span class="price-amount">
+                        {{ tour.priceDollar | number:'1.0-2' }}
+                      </span>
+                    </span>
+                  }
+                  @if (tour.priceEuro != null || tour.price != null) {
+                    <span class="price-option price-eur">
+                      <span class="currency-icon" aria-hidden="true">
+                        <i class="fa-solid fa-euro-sign"></i>
+                      </span>
+                      <span class="price-amount">
+                        {{ (tour.priceEuro ?? tour.price) | number:'1.0-2' }}
+                      </span>
+                    </span>
+                  }
+                </div>
+              </div>
+    
+            </div>
+    
+            <!-- Content -->
+            <div class="tour-body">
+              <h4 class="tour-title">
+                {{ tour.titles }}
+              </h4>
+    
+              <p class="tour-desc">
+                {{ tour.descriptions }}
+              </p>
+    
+              <div class="tour-meta">
+                <span>
+                  <i class="fas fa-map-marker-alt"></i>
+                  {{ tour.startLocation }}
+                </span>
+    
+                <span>
+                  <i class="fas fa-flag-checkered"></i>
+                  {{ tour.endLocation }}
+                </span>
+              </div>
+    
+              <div class="tour-tags">
+                <span class="tag">
+                  <i class="fas fa-language"></i>
+                  {{ tour.languageOptions }}
+                </span>
+              </div>
+            </div>
+    
+            <!-- Actions -->
+            <div class="tour-footer">
+              <button
+                class="btn btn-details pointer"
+                [routerLink]="['/tourDetail', tour.slug]"
+              >
+                <i class="fas fa-eye"></i>
+                Details
+              </button>
+    
+              <a class="btn btn-book" href="https://wa.me/201114119996">
+                <i class="fas fa-check-circle"></i>
+                Book
+              </a>
+            </div>
+    
+          </div>
+        </div>
+      }
+    
+    </div>
+    
+  </div>
+</section>

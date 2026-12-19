@@ -1,0 +1,404 @@
+<swiper-container
+  class="heroSwiper"
+  init="false"
+>
+  <!-- Slide 1 -->
+  <!-- Slide 1 -->
+  <swiper-slide>
+    <img src="../../../assets/images/back1.webp" />
+    <div class="hero-caption left-bottom">
+      <h1>{{ 'HERO.SLIDE_1.TITLE' | t }}</h1>
+      <p>{{ 'HERO.SLIDE_1.SUBTITLE' | t }}</p>
+    </div>
+  </swiper-slide>
+  
+  <swiper-slide>
+    <img src="../../../assets/images/back2.webp" />
+    <div class="hero-caption left-bottom">
+      <h1>{{ 'HERO.SLIDE_2.TITLE' | t }}</h1>
+      <p>{{ 'HERO.SLIDE_2.SUBTITLE' | t }}</p>
+    </div>
+  </swiper-slide>
+  
+  <swiper-slide>
+    <img src="../../../assets/images/back3.webp" />
+    <div class="hero-caption left-bottom">
+      <h1>{{ 'HERO.SLIDE_3.TITLE' | t }}</h1>
+      <p>{{ 'HERO.SLIDE_3.SUBTITLE' | t }}</p>
+    </div>
+  </swiper-slide>
+  
+  <swiper-slide>
+    <img src="../../../assets/images/back4.jpg" />
+    <div class="hero-caption left-bottom">
+      <h1>{{ 'HERO.SLIDE_4.TITLE' | t }}</h1>
+      <p>{{ 'HERO.SLIDE_4.SUBTITLE' | t }}</p>
+    </div>
+  </swiper-slide>
+  
+  <swiper-slide>
+    <img src="../../../assets/images/back5.jpg" />
+    <div class="hero-caption left-bottom">
+      <h1>{{ 'HERO.SLIDE_5.TITLE' | t }}</h1>
+      <p>{{ 'HERO.SLIDE_5.SUBTITLE' | t }}</p>
+    </div>
+  </swiper-slide>
+
+`
+
+ 
+</swiper-container>
+
+<div class="home-page-content">
+    <!-- Indicators -->
+  
+    <!-- <section class="hero-section">
+
+      <video 
+        #heroVideo
+        class="hero-video" 
+        autoplay 
+        muted 
+        loop 
+        playsinline
+        webkit-playsinline
+        
+        preload="auto"
+        poster="../../../assets/images/sharkposster.png"
+        [class.video-hidden]="videoFallback"
+      >
+        <source src="../../../assets/videos/newvideo.mp4" type="video/mp4">
+      </video>
+
+      @if (videoFallback) {
+        <div class="hero-fallback"></div>
+      }
+    
+      <div class="overlay"></div>
+    
+      <div class="hero-content">
+        <h1 class="brand-name">Trophy Catch</h1>
+        <p class="brand-subtitle">{{ 'HeroDiscription' | t }}</p>
+      </div>
+  
+    
+    </section> -->
+    
+    
+  
+   
+  <section class="fishing-about-section py-5">
+    <div class="fishing-about-parallax" #fishingAboutParallax aria-hidden="true"></div>
+    <div class="fishing-about-watermark" aria-hidden="true"></div>
+    <div class="container fishing-about-container">
+      <div class="row align-items-center g-5">
+        <div class="col-lg-6">
+          <div class="fishing-about-visual">
+            <swiper-container
+              class="fishing-about-swiper"
+              effect="fade"
+              fade-effect-cross-fade="true"
+              autoplay-delay="3500"
+              autoplay-disable-on-interaction="false"
+              speed="850"
+              loop="true"
+              grab-cursor="true"
+              pagination="true"
+              navigation="true">
+              <swiper-slide class="fishing-about-slide">
+                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.39 PM.jpeg"
+                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
+              </swiper-slide>
+              <swiper-slide class="fishing-about-slide">
+                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.39 PM (1).jpeg"
+                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
+              </swiper-slide>
+              <swiper-slide class="fishing-about-slide">
+                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.40 PM.jpeg"
+                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
+              </swiper-slide>
+              <swiper-slide class="fishing-about-slide">
+                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.41 PM.jpeg"
+                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
+              </swiper-slide>
+              <swiper-slide class="fishing-about-slide">
+                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.42 PM.jpeg"
+                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
+              </swiper-slide>
+            </swiper-container>
+            <div class="fishing-about-image-shade"></div>
+            <div class="fishing-about-image-caption">
+              <span class="fishing-about-caption-mark" aria-hidden="true">
+                <i class="fas fa-fish"></i>
+              </span>
+              <span>{{ 'ABOUT.KICKER' | t }}</span>
+            </div>
+            <svg class="fishing-hook-art" viewBox="0 0 120 160" fill="none" aria-hidden="true">
+              <path d="M66 2v87c0 25-15 45-37 45-17 0-27-11-27-26 0-13 9-22 21-22 8 0 14 5 17 12"
+                stroke="currentColor" stroke-width="5" stroke-linecap="round"/>
+              <path d="m33 98 7 11 11-7" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="66" cy="3" r="5" fill="currentColor"/>
+            </svg>
+            <span class="fishing-about-eyelet" aria-hidden="true"></span>
+            <span class="fishing-about-image-index" aria-hidden="true">T.C.</span>
+          </div>
+        </div>
+
+        <div class="col-lg-6">
+          <div class="fishing-about-copy">
+            <p class="fishing-about-eyebrow">
+              <span aria-hidden="true"></span>
+              {{ 'ABOUT.KICKER' | t }}
+            </p>
+            <h2 class="fishing-about-title">{{ 'ABOUT.TITLE' | t }}</h2>
+            <p class="fishing-about-intro">{{ 'ABOUT.INTRO' | t }}</p>
+            <p class="fishing-about-description">{{ 'ABOUT.DESCRIPTION' | t }}</p>
+
+            <ul class="fishing-about-features">
+              <li><i class="fas fa-anchor" aria-hidden="true"></i>{{ 'ABOUT.FEATURES.CUSTOMERS' | t }}</li>
+              <li><i class="fas fa-fish" aria-hidden="true"></i>{{ 'ABOUT.FEATURES.GUIDES' | t }}</li>
+              <li><i class="fas fa-star" aria-hidden="true"></i>{{ 'ABOUT.FEATURES.TRIPS' | t }}</li>
+            </ul>
+
+            <a routerLink="/about" class="fishing-about-button">
+              {{ 'ABOUT.BUTTON' | t }}
+              <i class="fas fa-arrow-right" aria-hidden="true"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  
+
+  
+
+
+
+
+
+
+
+
+
+  <!-- قسم الوجهات الشهيرة -->
+  <section class="destinations-section-new py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="destinations-title" id="destinations-title">
+          {{ 'DESTINATIONS.TITLE' | t }}
+        </h2>
+        
+        <p class="destinations-subtitle">
+          {{ 'DESTINATIONS.SUBTITLE' | t }}
+        </p>
+      </div>
+  
+      <swiper-container
+        #popularToursSwiper
+        class="popular-tours-swiper"
+        init="false"
+        role="region"
+        aria-labelledby="destinations-title">
+        @for (tour of AllPopularToursList().slice(0,8); track tour.id){
+          <swiper-slide>
+            <a [routerLink]="['/tourDetail', tour.slug]" class="destination-card-new">
+              <div class="destination-image-new">
+                <img [src]="tour.imageCover" [alt]="tour.titles" loading="lazy" decoding="async">
+                <div class="destination-overlay-new">
+                  <h4>{{tour.titles}}</h4>
+                  <p>{{tour.descriptions.slice(0,50)}}...</p>
+                </div>
+              </div>
+            </a>
+          </swiper-slide>
+        }
+      </swiper-container>
+
+    </div>
+  </section>
+  
+
+
+  
+  <section class="why-us-section py-5">
+    <div class="container">
+  
+      <div class="text-center mb-5 fade-up">
+        <h2 class="why-title">{{ 'WhyChooseUsTitle' | t }}</h2>
+        <p class="why-subtitle">{{ 'WhyChooseUsSubtitle' | t }}</p>
+      </div>
+  
+      <div class="row g-4">
+  
+        <div class="col-lg-4 col-md-6">
+          <div class="why-card float-card delay-1">
+            <div class="why-icon">
+              <i class="fas fa-fish" aria-hidden="true"></i>
+            </div>
+            <h3>{{ 'Service1Title' | t }}</h3>
+            <p>{{ 'Service1Description' | t }}</p>
+            <a href="/categrytourDetail/thing-to-do-hurghada" class="why-link">
+              {{ 'Service1Link' | t }} <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+  
+        <div class="col-lg-4 col-md-6">
+          <div class="why-card featured float-card delay-2">
+            <div class="why-icon">
+              <i class="fas fa-ship" aria-hidden="true"></i>
+            </div>
+            <h3>{{ 'Service2Title' | t }}</h3>
+            <p>{{ 'Service2Description' | t }}</p>
+            <a href="/categrytourDetail/thing-to-do-hurghada" class="why-link">
+              {{ 'Service2Link' | t }} <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+  
+        <div class="col-lg-4 col-md-6">
+          <div class="why-card float-card delay-3">
+            <div class="why-icon">
+              <i class="fas fa-water" aria-hidden="true"></i>
+            </div>
+            <h3>{{ 'Service3Title' | t }}</h3>
+            <p>{{ 'Service3Description' | t }}</p>
+            <a href="/categrytourDetail/thing-to-do-hurghada" class="why-link">
+              {{ 'Service3Link' | t }} <i class="fas fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+  
+      </div>
+    </div>
+  </section>
+  
+
+  <section class="experience-section" aria-labelledby="experience-title">
+    <div class="container">
+      <div class="experience-card">
+        <span class="experience-badge">
+          <i class="fas fa-fish" aria-hidden="true"></i>
+          <strong>{{ 'EXPERIENCE.BADGE' | t }}</strong>
+        </span>
+
+        <h2 id="experience-title" class="experience-title">
+          <span>{{ 'EXPERIENCE.TITLE_LINE_1' | t }}</span>
+          <span>{{ 'EXPERIENCE.TITLE_LINE_2' | t }}</span>
+        </h2>
+
+        <p class="experience-desc">{{ 'EXPERIENCE.DESCRIPTION' | t }}</p>
+
+        <ul class="experience-list">
+          <li><i class="fas fa-fish-fins" aria-hidden="true"></i><span>{{ 'EXPERIENCE.FEATURES.SERVICE' | t }}</span></li>
+          <li><i class="fas fa-water" aria-hidden="true"></i><span>{{ 'EXPERIENCE.FEATURES.DESTINATIONS' | t }}</span></li>
+          <li><i class="fas fa-compass" aria-hidden="true"></i><span>{{ 'EXPERIENCE.FEATURES.SATISFACTION' | t }}</span></li>
+          <li><i class="fas fa-anchor" aria-hidden="true"></i><span>{{ 'EXPERIENCE.FEATURES.TRUSTED' | t }}</span></li>
+        </ul>
+
+        <a href="/custom-trip" class="experience-btn">
+          {{ 'EXPERIENCE.BUTTON' | t }} <i class="fas fa-arrow-right" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="fishing-season-section" aria-labelledby="fishing-season-title">
+    <div class="fishing-season-hero">
+      <div class="fishing-season-container">
+        <p class="fishing-season-eyebrow">{{ 'FISHING_SEASON.EYEBROW' | t }}</p>
+        <h2 id="fishing-season-title" class="fishing-season-title">{{ 'FISHING_SEASON.TITLE_LINE_1' | t }}<br>{{ 'FISHING_SEASON.TITLE_LINE_2' | t }}</h2>
+        <p class="fishing-season-subtitle">{{ 'FISHING_SEASON.SUBTITLE' | t }}</p>
+      </div>
+    </div>
+
+    <div class="fishing-season-container fishing-season-content">
+      <div class="fishing-season-controls">
+        <div class="fishing-months" role="tablist" aria-label="Fishing season months">
+          <button
+            type="button"
+            class="fishing-month"
+            *ngFor="let month of fishingMonths"
+            [class.active]="selectedFishingMonth === month"
+            [attr.aria-selected]="selectedFishingMonth === month"
+            role="tab"
+            (click)="selectFishingMonth(month)">
+            {{ month }}
+          </button>
+        </div>
+
+        <div class="fishing-highlight-card" aria-live="polite">
+          <strong>{{ ('FISHING_SEASON.MONTHS_FULL.' + getFishingMonthName(selectedFishingMonth)) | t }} {{ 'FISHING_SEASON.HIGHLIGHTS' | t }}</strong>
+          <span *ngIf="getPeakSpecies().length">
+            <ng-container *ngFor="let speciesKey of getPeakSpecies(); let last = last">
+              {{ ('FISHING_SEASON.SPECIES.' + speciesKey) | t }}<span *ngIf="!last">, </span>
+            </ng-container>
+            {{ 'FISHING_SEASON.PEAKING' | t }}
+          </span>
+          <span *ngIf="!getPeakSpecies().length">
+            {{ 'FISHING_SEASON.NO_PEAKS' | t }}
+          </span>
+        </div>
+      </div>
+
+      <div class="fishing-matrix-shell">
+        <div class="fishing-matrix-scroll">
+          <div class="fishing-matrix">
+            <div class="matrix-header matrix-corner">{{ 'FISHING_SEASON.SPECIES_LABEL' | t }}</div>
+            <div
+              class="matrix-header"
+              *ngFor="let month of fishingMonths"
+              [class.selected]="selectedFishingMonth === month">
+              {{ ('FISHING_SEASON.MONTHS.' + month.toUpperCase()) | t }}
+            </div>
+
+            <ng-container *ngFor="let species of fishingSpecies">
+              <div class="matrix-species">
+                <span class="fish-mark fish-{{ species.color }}" aria-hidden="true">
+                  <i class="fas fa-fish"></i>
+                </span>
+                <span class="species-copy">
+                  <strong>{{ ('FISHING_SEASON.SPECIES.' + species.nameKey) | t }}</strong>
+                  <small>{{ ('FISHING_SEASON.METHODS.' + species.methodKey) | t }}</small>
+                </span>
+              </div>
+              <div
+                class="matrix-cell"
+                *ngFor="let status of species.statuses; let monthIndex = index"
+                [class.selected]="selectedFishingMonth === fishingMonths[monthIndex]">
+                <span class="status-badge {{ status }}">
+                  <i class="fas fa-fish" aria-hidden="true"></i>
+                  <span *ngIf="status === 'peak'">{{ 'FISHING_SEASON.STATUS.PEAK' | t }}</span>
+                  <span *ngIf="status === 'usually'">{{ 'FISHING_SEASON.STATUS.USUALLY' | t }}</span>
+                  <span *ngIf="status === 'possible'">{{ 'FISHING_SEASON.STATUS.POSSIBLE' | t }}</span>
+                  <span *ngIf="status === 'rare'">{{ 'FISHING_SEASON.STATUS.RARE' | t }}</span>
+                </span>
+              </div>
+            </ng-container>
+          </div>
+        </div>
+
+        <div class="fishing-matrix-footer">
+          <div class="fishing-legend" aria-label="Season status legend">
+            <span><b class="legend-dot peak"></b> {{ 'FISHING_SEASON.STATUS.PEAK' | t }}</span>
+            <span><b class="legend-dot usually"></b> {{ 'FISHING_SEASON.STATUS.USUALLY' | t }}</span>
+            <span><b class="legend-dot possible"></b> {{ 'FISHING_SEASON.STATUS.POSSIBLE' | t }}</span>
+            <span><b class="legend-dot rare"></b> {{ 'FISHING_SEASON.STATUS.RARE' | t }}</span>
+          </div>
+          <div class="fishing-disclaimer">
+            <i class="fas fa-compass" aria-hidden="true"></i>
+            {{ 'FISHING_SEASON.DISCLAIMER' | t }}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <app-home-reviews></app-home-reviews>
+  
+
+</div>
+  
+
+
