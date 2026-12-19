@@ -204,8 +204,7 @@ export const NL = {
 
     },
     BOOKING: {
-      PRICE_NOTE: 'per persoon',
-      FORM: {
+PRICE_NOTE: 'per groep',      FORM: {
         FULL_NAME: 'Volledige naam',
         EMAIL: 'E-mailadres',
         COMMENTS: 'Opmerkingen',

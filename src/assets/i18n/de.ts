@@ -203,8 +203,7 @@ export const DE = {
 
     },
     BOOKING: {
-      PRICE_NOTE: 'pro Person',
-      FORM: {
+PRICE_NOTE: 'pro Gruppe',      FORM: {
         FULL_NAME: 'Vollständiger Name',
         EMAIL: 'E-Mail-Adresse',
         COMMENTS: 'Anmerkungen',

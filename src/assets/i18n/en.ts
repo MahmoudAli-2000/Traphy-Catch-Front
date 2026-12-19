@@ -204,8 +204,7 @@ export const EN = {
 
     },
     BOOKING: {
-      PRICE_NOTE: 'per person',
-      FORM: {
+PRICE_NOTE: 'per group',      FORM: {
         FULL_NAME: 'Full name',
         EMAIL: 'Email address',
         COMMENTS: 'Comments',

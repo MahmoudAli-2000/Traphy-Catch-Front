@@ -58,8 +58,7 @@ export const PL = {
   },
   BOOKING: {
     ...EN.BOOKING,
-    PRICE_NOTE: 'za osobę',
-    FORM: {
+PRICE_NOTE: 'za grupę',    FORM: {
       ...EN.BOOKING.FORM,
       FULL_NAME: 'Imię i nazwisko',
       EMAIL: 'Adres e-mail',
