@@ -21,6 +21,17 @@ export const PL = {
     SLIDE_4: { TITLE: 'Twój dzień nad Morzem Czerwonym', SUBTITLE: 'Wybierz wyprawę dopasowaną do Twojej grupy i planów.' },
     SLIDE_5: { TITLE: 'Przeżyj przygodę z Trophy Catch', SUBTITLE: 'Od pierwszego rzutu po powrót do portu — dzień pełen wędkarskich emocji.' }
   },
+  WhyChooseUsTitle: 'Stworzone z myślą o Morzu Czerwonym',
+  WhyChooseUsSubtitle: 'Od pierwszego zarzucenia wędki po powrót do brzegu poznaj wyprawy dopasowane do łowiska, połowu i Twojej załogi.',
+  Service1Title: 'Wyprawy wędkarskie dopasowane do Ciebie',
+  Service1Description: 'Wybierz wyprawę odpowiednią dla Twojej grupy i dnia, jaki chcesz spędzić na morzu.',
+  Service1Link: 'Poznaj nasze wyprawy wędkarskie',
+  Service2Title: 'Na wodach Morza Czerwonego',
+  Service2Description: 'Wyrusz z Hurghady, podziwiaj otwarte morze i ciesz się dniem pełnym wędkowania.',
+  Service2Link: 'Zobacz wyprawy morskie',
+  Service3Title: 'Załoga, która zna te wody',
+  Service3Description: 'Lokalny zespół znający Hurghadę i Morze Czerwone pomoże Ci wybrać odpowiednią wyprawę.',
+  Service3Link: 'Dowiedz się więcej',
   FOOTER: {
     ABOUT_TITLE: 'Wyprawy wędkarskie nad Morzem Czerwonym',
     DESC: 'Trophy Catch organizuje wyprawy wędkarskie w Hurghadzie. Nasza lokalna załoga przygotowuje bezpieczne i niezapomniane rejsy po Morzu Czerwonym, dopasowane do Ciebie i Twojej grupy.',
@@ -131,6 +142,19 @@ export const PL = {
   DESTINATIONS: {
     TITLE: 'Najpopularniejsze wycieczki w Hurghadzie',
     SUBTITLE: 'Odkryj najpiękniejsze miejsca, które możesz odwiedzić z TourSite'
+  },
+  EXPERIENCE: {
+    BADGE: 'Wędkarska przygoda z Trophy Catch',
+    TITLE_LINE_1: 'Twój kolejny połów',
+    TITLE_LINE_2: 'zaczyna się nad Morzem Czerwonym',
+    DESCRIPTION: 'Wejdź na pokład i odkryj wędkarstwo na Morzu Czerwonym. Nasza lokalna załoga pomoże Ci wybrać wyprawę dopasowaną do Twojej grupy i wymarzonego dnia na wodzie.',
+    FEATURES: {
+      SERVICE: 'Wyprawy wędkarskie dla Twojej ekipy',
+      DESTINATIONS: 'Wody Hurghady i Morza Czerwonego',
+      SATISFACTION: 'Lokalne wsparcie przed wypłynięciem',
+      TRUSTED: 'Dzień na morzu wart zapamiętania'
+    },
+    BUTTON: 'Zaplanuj wyprawę wędkarską'
   },
   FISHING_SEASON: {
     EYEBROW: 'Sezon wędkarski na Morzu Czerwonym',

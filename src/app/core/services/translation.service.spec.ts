@@ -124,6 +124,37 @@ describe('TranslationService', () => {
     }
   });
 
+  it('translates the fishing sections on the home page into Polish', () => {
+    service.setLang('pl');
+
+    const translations: Record<string, string> = {
+      WhyChooseUsTitle: 'Stworzone z myślą o Morzu Czerwonym',
+      WhyChooseUsSubtitle: 'Od pierwszego zarzucenia wędki po powrót do brzegu poznaj wyprawy dopasowane do łowiska, połowu i Twojej załogi.',
+      Service1Title: 'Wyprawy wędkarskie dopasowane do Ciebie',
+      Service1Description: 'Wybierz wyprawę odpowiednią dla Twojej grupy i dnia, jaki chcesz spędzić na morzu.',
+      Service1Link: 'Poznaj nasze wyprawy wędkarskie',
+      Service2Title: 'Na wodach Morza Czerwonego',
+      Service2Description: 'Wyrusz z Hurghady, podziwiaj otwarte morze i ciesz się dniem pełnym wędkowania.',
+      Service2Link: 'Zobacz wyprawy morskie',
+      Service3Title: 'Załoga, która zna te wody',
+      Service3Description: 'Lokalny zespół znający Hurghadę i Morze Czerwone pomoże Ci wybrać odpowiednią wyprawę.',
+      Service3Link: 'Dowiedz się więcej',
+      'EXPERIENCE.BADGE': 'Wędkarska przygoda z Trophy Catch',
+      'EXPERIENCE.TITLE_LINE_1': 'Twój kolejny połów',
+      'EXPERIENCE.TITLE_LINE_2': 'zaczyna się nad Morzem Czerwonym',
+      'EXPERIENCE.DESCRIPTION': 'Wejdź na pokład i odkryj wędkarstwo na Morzu Czerwonym. Nasza lokalna załoga pomoże Ci wybrać wyprawę dopasowaną do Twojej grupy i wymarzonego dnia na wodzie.',
+      'EXPERIENCE.FEATURES.SERVICE': 'Wyprawy wędkarskie dla Twojej ekipy',
+      'EXPERIENCE.FEATURES.DESTINATIONS': 'Wody Hurghady i Morza Czerwonego',
+      'EXPERIENCE.FEATURES.SATISFACTION': 'Lokalne wsparcie przed wypłynięciem',
+      'EXPERIENCE.FEATURES.TRUSTED': 'Dzień na morzu wart zapamiętania',
+      'EXPERIENCE.BUTTON': 'Zaplanuj wyprawę wędkarską'
+    };
+
+    for (const [key, translation] of Object.entries(translations)) {
+      expect(service.t(key)).toBe(translation);
+    }
+  });
+
   it('normalizes the legacy Dutch language code', () => {
     expect(normalizeLang('hl')).toBe('nl');
     service.setLang(normalizeLang('hl'));
