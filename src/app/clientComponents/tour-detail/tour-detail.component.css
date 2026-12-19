@@ -832,9 +832,6 @@ body {
     font-size: 36px;
   }
   
-  .video-wrapper iframe {
-    height: 250px;
-  }
 }
 
 @media (max-width: 480px) {
@@ -1532,7 +1529,9 @@ body {
 .video-wrapper {
   position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
+  max-width: 600px;
+  margin: 0 auto;
+  aspect-ratio: 9 / 16;
   border-radius: 20px;
   overflow: hidden;
 
@@ -1567,6 +1566,7 @@ body {
   border-radius: 20px;
   position: relative;
   z-index: 2;
+  display: block;
 }
 
 /* =========================

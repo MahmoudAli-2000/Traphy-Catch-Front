@@ -267,6 +267,19 @@ export class TOurDetailComponent  extends ReloadableComponent  {
       description: parts[1] || ''
     };
   }
+  getVideoEmbedUrl(): string {
+    const link = this.DetailedTour()?.linkVideo;
+    if (!link) return '';
+
+    const match = link.match(/instagram\.com\/(?:reel|reels|p|tv)\/([^/?]+)/);
+    if (match) {
+      const shortcode = match[1];
+      return `https://www.instagram.com/reel/${shortcode}/embed/`;
+    }
+
+    return link;
+  }
+
   // دوال الـ Carousel
   nextCarouselImage() {
     const tour = this.DetailedTour();

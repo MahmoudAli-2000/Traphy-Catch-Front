@@ -238,9 +238,11 @@
 
   <div class="video-wrapper">
     <iframe 
-    [src]="DetailedTour()?.linkVideo | safeUrl"
+    [src]="getVideoEmbedUrl() | safeUrl"
     frameborder="0" 
-      allowfullscreen>
+    scrolling="no"
+    allow="autoplay; encrypted-media; picture-in-picture; clipboard-write"
+    allowfullscreen>
     </iframe>
   </div>
 </section>
