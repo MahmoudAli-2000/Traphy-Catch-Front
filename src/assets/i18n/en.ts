@@ -163,11 +163,11 @@ export const EN = {
     HERO: {
       TITLE: 'Comfortable & Fast Transfers',
       DESC: 'Enjoy safe, reliable, and hassle-free transportation to your destination — anytime, anywhere.',
-      SLIDE_1: { TITLE: "Trophy Catch", SUBTITLE: "Discover the Red Sea" },
-      SLIDE_2: { TITLE: "Diving Tours", SUBTITLE: "Explore underwater magic" },
-      SLIDE_3: { TITLE: "Adventure Awaits", SUBTITLE: "Unforgettable experiences" },
-      SLIDE_4: { TITLE: "Adventure Awaits", SUBTITLE: "Unforgettable experiences" },
-      SLIDE_5: { TITLE: "Adventure Awaits", SUBTITLE: "Unforgettable experiences" }
+      SLIDE_1: { TITLE: "Trophy Catch Hurghada", SUBTITLE: "Red Sea fishing trips with a local crew that knows these waters." },
+      SLIDE_2: { TITLE: "Fish the Red Sea with Trophy Catch", SUBTITLE: "Start in Hurghada for a fishing trip planned around your group." },
+      SLIDE_3: { TITLE: "Fishing with Local Experts", SUBTITLE: "Our experienced captains and reliable equipment make every trip special." },
+      SLIDE_4: { TITLE: "Your Day on the Red Sea", SUBTITLE: "Choose a fishing trip that fits your group and your plans." },
+      SLIDE_5: { TITLE: "Make Memories with Trophy Catch", SUBTITLE: "From the first cast to the ride back, enjoy a day built around fishing." }
     },
     BUTTON: {
       VIEW: 'View',

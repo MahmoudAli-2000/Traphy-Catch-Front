@@ -162,11 +162,11 @@ export const DE = {
     HERO: {
       TITLE: 'Komfortable & Schnelle Transfers',
       DESC: 'Genießen Sie sichere, zuverlässige und unkomplizierte Transportmöglichkeiten zu Ihrem Ziel — jederzeit, überall.',
-      SLIDE_1: { TITLE: "Trophy Catch", SUBTITLE: "Entdecken Sie das Rote Meer" },
-      SLIDE_2: { TITLE: "Tauchgänge", SUBTITLE: "Erkunden Sie die Unterwasserwelt" },
-      SLIDE_3: { TITLE: "Abenteuer erwarten Sie", SUBTITLE: "Unvergessliche Erlebnisse" },
-      SLIDE_4: { TITLE: "Abenteuer erwarten Sie", SUBTITLE: "Unvergessliche Erlebnisse" },
-      SLIDE_5: { TITLE: "Abenteuer erwarten Sie", SUBTITLE: "Unvergessliche Erlebnisse" }
+      SLIDE_1: { TITLE: "Trophy Catch Hurghada", SUBTITLE: "Angelausflüge am Roten Meer mit einer lokalen Crew, die diese Gewässer kennt." },
+      SLIDE_2: { TITLE: "Angeln Sie mit Trophy Catch am Roten Meer", SUBTITLE: "Starten Sie in Hurghada zu einem Angelausflug, der zu Ihrer Gruppe passt." },
+      SLIDE_3: { TITLE: "Angeln mit lokalen Profis", SUBTITLE: "Unsere erfahrenen Kapitäne und zuverlässige Ausrüstung machen jeden Ausflug besonders." },
+      SLIDE_4: { TITLE: "Ihr Tag am Roten Meer", SUBTITLE: "Wählen Sie einen Angelausflug, der zu Ihrer Gruppe und Ihren Plänen passt." },
+      SLIDE_5: { TITLE: "Erleben Sie Trophy Catch", SUBTITLE: "Vom ersten Wurf bis zur Rückfahrt – genießen Sie einen Tag ganz im Zeichen des Angelns." }
     },
     BUTTON: {
       VIEW: 'Ansehen',

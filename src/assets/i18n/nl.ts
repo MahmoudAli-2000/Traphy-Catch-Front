@@ -162,7 +162,12 @@ export const NL = {
     },
     HERO: {
       TITLE: 'Komfortowe i Szybkie Transfery',
-      DESC: 'Ciesz się bezpiecznym, niezawodnym i bezproblemowym transportem do celu — o każdej porze, wszędzie.'
+      DESC: 'Ciesz się bezpiecznym, niezawodnym i bezproblemowym transportem do celu — o każdej porze, wszędzie.',
+      SLIDE_1: { TITLE: 'Trophy Catch Hurghada', SUBTITLE: 'Vistrips op de Rode Zee met een lokale bemanning die deze wateren kent.' },
+      SLIDE_2: { TITLE: 'Vissen op de Rode Zee met Trophy Catch', SUBTITLE: 'Vertrek vanuit Hurghada voor een vistrip die past bij jouw gezelschap.' },
+      SLIDE_3: { TITLE: 'Vissen met lokale experts', SUBTITLE: 'Onze ervaren kapiteins en betrouwbare uitrusting maken elke trip bijzonder.' },
+      SLIDE_4: { TITLE: 'Jouw dag op de Rode Zee', SUBTITLE: 'Kies een vistrip die past bij jouw gezelschap en plannen.' },
+      SLIDE_5: { TITLE: 'Beleef Trophy Catch', SUBTITLE: 'Van de eerste worp tot de terugvaart: geniet van een dag helemaal in het teken van vissen.' }
     },
     BUTTON: {
       VIEW: 'Zobacz',

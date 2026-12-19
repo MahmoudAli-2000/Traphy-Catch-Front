@@ -70,10 +70,65 @@ describe('TranslationService', () => {
     }
   });
 
+  it('translates all fishing hero slides in English, German, Dutch, and Polish', () => {
+    const cases: Array<{ lang: Lang; slides: Array<[string, string]> }> = [
+      {
+        lang: 'en',
+        slides: [
+          ['Trophy Catch Hurghada', 'Red Sea fishing trips with a local crew that knows these waters.'],
+          ['Fish the Red Sea with Trophy Catch', 'Start in Hurghada for a fishing trip planned around your group.'],
+          ['Fishing with Local Experts', 'Our experienced captains and reliable equipment make every trip special.'],
+          ['Your Day on the Red Sea', 'Choose a fishing trip that fits your group and your plans.'],
+          ['Make Memories with Trophy Catch', 'From the first cast to the ride back, enjoy a day built around fishing.']
+        ]
+      },
+      {
+        lang: 'de',
+        slides: [
+          ['Trophy Catch Hurghada', 'Angelausflüge am Roten Meer mit einer lokalen Crew, die diese Gewässer kennt.'],
+          ['Angeln Sie mit Trophy Catch am Roten Meer', 'Starten Sie in Hurghada zu einem Angelausflug, der zu Ihrer Gruppe passt.'],
+          ['Angeln mit lokalen Profis', 'Unsere erfahrenen Kapitäne und zuverlässige Ausrüstung machen jeden Ausflug besonders.'],
+          ['Ihr Tag am Roten Meer', 'Wählen Sie einen Angelausflug, der zu Ihrer Gruppe und Ihren Plänen passt.'],
+          ['Erleben Sie Trophy Catch', 'Vom ersten Wurf bis zur Rückfahrt – genießen Sie einen Tag ganz im Zeichen des Angelns.']
+        ]
+      },
+      {
+        lang: 'nl',
+        slides: [
+          ['Trophy Catch Hurghada', 'Vistrips op de Rode Zee met een lokale bemanning die deze wateren kent.'],
+          ['Vissen op de Rode Zee met Trophy Catch', 'Vertrek vanuit Hurghada voor een vistrip die past bij jouw gezelschap.'],
+          ['Vissen met lokale experts', 'Onze ervaren kapiteins en betrouwbare uitrusting maken elke trip bijzonder.'],
+          ['Jouw dag op de Rode Zee', 'Kies een vistrip die past bij jouw gezelschap en plannen.'],
+          ['Beleef Trophy Catch', 'Van de eerste worp tot de terugvaart: geniet van een dag helemaal in het teken van vissen.']
+        ]
+      },
+      {
+        lang: 'pl',
+        slides: [
+          ['Trophy Catch Hurghada', 'Wyprawy wędkarskie nad Morzem Czerwonym z lokalną załogą, która zna te wody.'],
+          ['Wędkuj z Trophy Catch nad Morzem Czerwonym', 'Wyrusz z Hurghady na wyprawę dopasowaną do Twojej grupy.'],
+          ['Wędkarstwo z lokalnymi ekspertami', 'Nasi doświadczeni kapitanowie i niezawodny sprzęt sprawiają, że każda wyprawa jest wyjątkowa.'],
+          ['Twój dzień nad Morzem Czerwonym', 'Wybierz wyprawę dopasowaną do Twojej grupy i planów.'],
+          ['Przeżyj przygodę z Trophy Catch', 'Od pierwszego rzutu po powrót do portu — dzień pełen wędkarskich emocji.']
+        ]
+      }
+    ];
+
+    for (const testCase of cases) {
+      service.setLang(testCase.lang);
+      testCase.slides.forEach(([title, subtitle], index) => {
+        const slide = `HERO.SLIDE_${index + 1}`;
+        expect(service.t(`${slide}.TITLE`)).toBe(title);
+        expect(service.t(`${slide}.SUBTITLE`)).toBe(subtitle);
+      });
+    }
+  });
+
   it('normalizes the legacy Dutch language code', () => {
     expect(normalizeLang('hl')).toBe('nl');
     service.setLang(normalizeLang('hl'));
     expect(service.t('DESTINATIONS.TITLE')).toBe('Populairste tours in Hurghada');
+    expect(service.t('HERO.SLIDE_1.TITLE')).toBe('Trophy Catch Hurghada');
   });
 
   it('translates footer content in English, German, Dutch, and Polish', () => {

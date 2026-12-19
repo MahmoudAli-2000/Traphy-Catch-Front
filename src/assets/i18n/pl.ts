@@ -13,6 +13,14 @@ export const PL = {
     ABOUT: 'O nas',
     CUSTOM_TRIP: 'Wycieczka na zamówienie'
   },
+  HERO: {
+    ...EN.HERO,
+    SLIDE_1: { TITLE: 'Trophy Catch Hurghada', SUBTITLE: 'Wyprawy wędkarskie nad Morzem Czerwonym z lokalną załogą, która zna te wody.' },
+    SLIDE_2: { TITLE: 'Wędkuj z Trophy Catch nad Morzem Czerwonym', SUBTITLE: 'Wyrusz z Hurghady na wyprawę dopasowaną do Twojej grupy.' },
+    SLIDE_3: { TITLE: 'Wędkarstwo z lokalnymi ekspertami', SUBTITLE: 'Nasi doświadczeni kapitanowie i niezawodny sprzęt sprawiają, że każda wyprawa jest wyjątkowa.' },
+    SLIDE_4: { TITLE: 'Twój dzień nad Morzem Czerwonym', SUBTITLE: 'Wybierz wyprawę dopasowaną do Twojej grupy i planów.' },
+    SLIDE_5: { TITLE: 'Przeżyj przygodę z Trophy Catch', SUBTITLE: 'Od pierwszego rzutu po powrót do portu — dzień pełen wędkarskich emocji.' }
+  },
   FOOTER: {
     ABOUT_TITLE: 'Wyprawy wędkarskie nad Morzem Czerwonym',
     DESC: 'Trophy Catch organizuje wyprawy wędkarskie w Hurghadzie. Nasza lokalna załoga przygotowuje bezpieczne i niezapomniane rejsy po Morzu Czerwonym, dopasowane do Ciebie i Twojej grupy.',
