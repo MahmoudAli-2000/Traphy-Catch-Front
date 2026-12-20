@@ -687,12 +687,14 @@
 
 .footer-brand i,
 .footer-contact p i,
-.footer-phone i {
+.footer-phone i,
+.footer-email i {
   color: #65ead5;
 }
 
 .footer-contact p,
-.footer-phone {
+.footer-phone,
+.footer-email {
   display: flex;
   align-items: center;
   gap: 10px;
@@ -702,8 +704,19 @@
   margin-bottom: 12px;
 }
 
-.footer-phone {
+.footer-phone,
+.footer-email {
   width: fit-content;
+}
+
+.footer-email {
+  margin-top: 12px;
+  min-width: 0;
+  text-decoration: none;
+}
+
+.footer-email span {
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 768px) {
@@ -757,7 +770,8 @@
   }
 
   .footer-contact p,
-  .footer-phone {
+  .footer-phone,
+  .footer-email {
     justify-content: center;
     margin-inline: auto;
   }
