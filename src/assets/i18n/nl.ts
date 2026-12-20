@@ -154,10 +154,10 @@ export const NL = {
       INSTAGRAM: 'Bekijk Trophy Catch op Instagram'
     },
     SECTION: {
-      DISCOVER_JOURNEY: 'Odkryj swoją następną podróż',
-      EXPLORE_TOURS: 'Odkryj Niezapomniane Wycieczki',
-      DESC: 'Starannie wyselekcjonowane doświadczenia, zapierające dech w piersiach miejsca i dopracowane wycieczki zaprojektowane, aby Twoje podróże stały się wspomnieniami na całe życie.',
-      TRANSFER_SERVICES: 'Nasze usługi transferowe'
+      DISCOVER_JOURNEY: 'Ontdek je volgende reis',
+      EXPLORE_TOURS: 'Ontdek onvergetelijke excursies',
+      DESC: 'Zorgvuldig geselecteerde ervaringen, adembenemende bestemmingen en met zorg samengestelde tours die van je reizen levenslange herinneringen maken.',
+      TRANSFER_SERVICES: 'Onze transferservices'
 
     },
     HERO: {
@@ -272,7 +272,7 @@ PRICE_NOTE: 'per groep',      FORM: {
       BUTTON: 'Ontdek vissen met ons'
     }
     ,
-     Review: 'Przeczytaj, co mówią nasi podróżnicy — i podziel się z nami własnymi doświadczeniami!',
+     Review: 'Lees wat onze reizigers zeggen — en deel je eigen ervaring met ons!',
 
      BLOGS: {
       TITLE: "Visverhalen uit de Rode Zee",

@@ -42,6 +42,13 @@ export const PL = {
     FACEBOOK: 'Odwiedź Trophy Catch na Facebooku',
     INSTAGRAM: 'Odwiedź Trophy Catch na Instagramie'
   },
+  SECTION: {
+    ...EN.SECTION,
+    DISCOVER_JOURNEY: 'Odkryj swoją kolejną podróż',
+    EXPLORE_TOURS: 'Odkryj niezapomniane wycieczki',
+    DESC: 'Starannie wybrane atrakcje, zapierające dech w piersiach miejsca i dopracowane wycieczki, które zamienią Twoje podróże we wspomnienia na całe życie.'
+  },
+  Review: 'Przeczytaj, co mówią nasi podróżnicy — i podziel się z nami własnymi wrażeniami!',
   CATEGORIES: {
     ...EN.CATEGORIES,
     SEA_TRIPS: 'Wyprawa wędkarska',

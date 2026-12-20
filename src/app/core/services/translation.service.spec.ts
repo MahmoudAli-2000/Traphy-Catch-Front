@@ -70,6 +70,39 @@ describe('TranslationService', () => {
     }
   });
 
+  it('translates review and category-tour headings into Dutch and Polish', () => {
+    const cases: Array<{
+      lang: Lang;
+      review: string;
+      discoverJourney: string;
+      exploreTours: string;
+      sectionDescription: string;
+    }> = [
+      {
+        lang: 'nl',
+        review: 'Lees wat onze reizigers zeggen — en deel je eigen ervaring met ons!',
+        discoverJourney: 'Ontdek je volgende reis',
+        exploreTours: 'Ontdek onvergetelijke excursies',
+        sectionDescription: 'Zorgvuldig geselecteerde ervaringen, adembenemende bestemmingen en met zorg samengestelde tours die van je reizen levenslange herinneringen maken.'
+      },
+      {
+        lang: 'pl',
+        review: 'Przeczytaj, co mówią nasi podróżnicy — i podziel się z nami własnymi wrażeniami!',
+        discoverJourney: 'Odkryj swoją kolejną podróż',
+        exploreTours: 'Odkryj niezapomniane wycieczki',
+        sectionDescription: 'Starannie wybrane atrakcje, zapierające dech w piersiach miejsca i dopracowane wycieczki, które zamienią Twoje podróże we wspomnienia na całe życie.'
+      }
+    ];
+
+    for (const testCase of cases) {
+      service.setLang(testCase.lang);
+      expect(service.t('Review')).toBe(testCase.review);
+      expect(service.t('SECTION.DISCOVER_JOURNEY')).toBe(testCase.discoverJourney);
+      expect(service.t('SECTION.EXPLORE_TOURS')).toBe(testCase.exploreTours);
+      expect(service.t('SECTION.DESC')).toBe(testCase.sectionDescription);
+    }
+  });
+
   it('translates all fishing hero slides in English, German, Dutch, and Polish', () => {
     const cases: Array<{ lang: Lang; slides: Array<[string, string]> }> = [
       {
