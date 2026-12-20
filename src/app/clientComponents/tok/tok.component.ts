@@ -30,7 +30,7 @@ export class TokComponent  implements AfterViewInit {
 
     const s1 = document.createElement('script');
     s1.async = true;
-    s1.src = 'https://embed.tawk.to/699e030d01c6a21c34512395/1ji8jnr2k';
+    s1.src = 'https://embed.tawk.to/6b27cfa4c74b0a44045ff330/1ka9o674e';
     s1.charset = 'UTF-8';
     s1.setAttribute('crossorigin', '*');
     document.body.appendChild(s1);
