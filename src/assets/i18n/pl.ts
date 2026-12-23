@@ -63,6 +63,27 @@ export const PL = {
     HOURS: 'godz.',
     LOADING_DETAILS: 'Ładowanie szczegółów wycieczki...'
   },
+  INFO: {
+    KNEW_BEFORE_GO: 'Ważne informacje przed wyjazdem',
+    LIST: {
+      HOTEL_TRANSFERS: 'Transfery hotelowe są wliczone w cenę w większości lokalizacji w Hurghadzie. W przypadku odległych miejsc mogą obowiązywać dodatkowe opłaty.',
+      PASSPORT_COPY: 'Prosimy o przesłanie kopii paszportu w celu uzyskania codziennego zezwolenia.',
+      SHOPPING_TIME: 'Przewidziano czas na zakupy, aby można było samodzielnie skorzystać z tej możliwości i negocjować ceny bezpośrednio ze sprzedawcami.',
+      CHILDREN_SUPERVISION: 'Dzieci muszą być pod opieką osoby dorosłej. Wycieczka nie jest zalecana dla niemowląt poniżej 3 lat.',
+      BEGINNERS_SNORKELERS: 'Odpowiednie dla początkujących i doświadczonych miłośników snorkelingu. Na miejscu będzie dostępny przewodnik.',
+      SEA_TURTLES: 'Żółwie morskie i diugonie można spotkać dość często, ale nie można tego zagwarantować, ponieważ są to dzikie zwierzęta.',
+      BUFFET_LUNCH: 'Lunch w formie bufetu i napoje bezalkoholowe są wliczone w cenę. Prosimy wcześniej poinformować nas o ograniczeniach dietetycznych.'
+    }
+  },
+  PAYMENT: {
+    TITLE: 'Zasady płatności',
+    LIST: {
+      RESERVE_PAY_LATER: 'Zarezerwuj teraz i zapłać później',
+      CURRENCY: 'Cena wycieczki jest podana w euro, ale można zapłacić w USD lub funtach brytyjskich.',
+      PRICES: 'Ceny są podawane za osobę i wycieczkę oraz regularnie aktualizowane, aby zapewnić najlepszą możliwą ofertę.',
+      QUALITY: 'Inni mogą oferować niższe ceny, ale my gwarantujemy najwyższą jakość, indywidualną opiekę i niezapomniane wrażenia.'
+    }
+  },
   BOOKING: {
     ...EN.BOOKING,
 PRICE_NOTE: 'za grupę',    FORM: {

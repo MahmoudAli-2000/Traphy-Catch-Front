@@ -5,7 +5,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { switchMap, delay } from 'rxjs/operators';
-import { of }  from 'rxjs';
+import { of } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -19,7 +19,7 @@ export class LoginComponent implements OnInit {
   loginForm!: FormGroup;
   submitted = false;
   IsSccuess = false;
-  passwordVisible = false;
+  showPassword = false;
   serverError: string = '';
   returnUrl: string = '/admin/tours';
 
