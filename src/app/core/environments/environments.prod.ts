@@ -1,5 +1,5 @@
 export const environment = {
   BaseUrl: 'https://traphy.runasp.net',
-  useSameOriginApi: false,
+  useSameOriginApi: true,
   UrlServer: 'http://localhost:4200'
 };
