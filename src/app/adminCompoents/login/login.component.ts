@@ -5,7 +5,7 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, ActivatedRoute, RouterLink } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
 import { switchMap, delay } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { of }  from 'rxjs';
 
 @Component({
   selector: 'app-login',
