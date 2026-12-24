@@ -1,6 +1,6 @@
 [[redirects]]
 from = "/api/*"
-to = "https://traphy.runasp.net/api/:splat"
+to = "https://traphy2.runasp.net/api/:splat"
 status = 200
 force = true
 

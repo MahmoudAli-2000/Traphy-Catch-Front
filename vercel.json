@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/api/:path*",
-      "destination": "https://traphy.runasp.net/api/:path*"
+      "destination": "https://traphy2.runasp.net/api/:path*"
     }
   ]
 }
