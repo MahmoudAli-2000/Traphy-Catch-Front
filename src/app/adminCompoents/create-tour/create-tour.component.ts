@@ -69,7 +69,7 @@ export class CreateTourComponent {
       isActive: [true],
 
       fkCategoryId: [null, Validators.required],
-      fkDestinationId: [2, Validators.required],
+      fkDestinationId: [1, Validators.required],
 
       duration: [0, Validators.required],
       priceDollar: [0, Validators.required],
