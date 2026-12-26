@@ -1,6 +1,6 @@
 import { HttpClient } from '@angular/common/http';
 import { inject, Injectable } from '@angular/core';
-import { catchError, map, Observable, of, retry, tap } from 'rxjs';
+import { catchError, map, Observable, of } from 'rxjs';
 import { environment } from '../environments/environments';
 
 @Injectable({
@@ -25,12 +25,7 @@ private readonly httpClient=inject(HttpClient);
     // إرسال طلب logout للـ backend لو حابب تمسح الـ cookie
     return this.httpClient.post(`${environment.BaseUrl}/api/Account/logout`, {}, {
       withCredentials: true
-    }).pipe(
-      tap(() => {
-        // مسح حالة login من الفرونت
-        localStorage.removeItem('isLoggedIn');
-      })
-    );
+    });
   }
   
 

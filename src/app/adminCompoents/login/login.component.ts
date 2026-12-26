@@ -2,10 +2,8 @@ import { CommonModule, NgClass } from '@angular/common';
 import { AuthService } from './../../core/services/auth.service';
 import { Component, OnInit, inject } from '@angular/core';
 import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
-import { Router, ActivatedRoute, RouterLink } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { ToastrService } from 'ngx-toastr';
-import { switchMap, delay } from 'rxjs/operators';
-import { of } from 'rxjs';
 
 @Component({
   selector: 'app-login',
@@ -39,7 +37,6 @@ export class LoginComponent implements OnInit {
     this.returnUrl = this._route.snapshot.queryParams['returnUrl'] || '/admin/tours';
   }
 
-// login.component.ts
 onSubmit(): void {
   this.submitted = true;
   this.serverError = '';
@@ -52,14 +49,10 @@ onSubmit(): void {
   const loginData = this.loginForm.value;
 
   this.authService.Login(loginData).subscribe({
-    next: (res: any) => {
+    next: () => {
       this.IsSccuess = true;
       this.toasterService.success('Login valid!', 'Success');
 
-      // حفظ حالة login في localStorage/sessionStorage
-      localStorage.setItem('isLoggedIn', 'true');
-
-      // redirect مباشرة بدون checkAuth
       this._router.navigateByUrl(this.returnUrl);
     },
     error: (err) => {
