@@ -6,6 +6,8 @@ import { IDestnation } from '../../core/interfaces/idestnation';
 import { Subscription, takeUntil } from 'rxjs';
 import { TourService } from '../../core/services/tour.service';
 import { ITour } from '../../core/interfaces/itour';
+import { GalleryService } from '../../core/services/gallery.service';
+import { IGalleryImage } from '../../core/interfaces/igallery-image';
 import { HttpErrorResponse } from '@angular/common/http';
 import { ICatTour } from '../../core/interfaces/icat-tour';
 import { TermtextPipe } from '../../core/pipes/termtext.pipe';
@@ -91,6 +93,7 @@ export class HomeComponent  extends ReloadableComponent {
   private readonly destnationservice=inject(DestnatoinService);
   private readonly TourService=inject(TourService);
   private readonly CattourService=inject(CattourService)
+  private readonly galleryService = inject(GalleryService);
   private readonly router=inject(Router);
   private readonly meta=inject(Meta);
   private readonly title=inject(Title);
@@ -104,6 +107,7 @@ export class HomeComponent  extends ReloadableComponent {
 
   AllPopularHurghadaCat:WritableSignal<ICatTour[]>=signal([]);  
   HurghdadaCatSbss:WritableSignal<Subscription|null>=signal(null);
+  readonly galleryImages = signal<IGalleryImage[]>([]);
 
   ngOnInit(): void {
     this.LoadData();
@@ -160,6 +164,13 @@ export class HomeComponent  extends ReloadableComponent {
       .subscribe({
         next: res => this.AllPopularHurghadaCat.set(res.data),
         error: err => console.log(err.message)
+      });
+
+    this.galleryService.getImages(1, 5)
+      .pipe(takeUntil(this.destroy$))
+      .subscribe({
+        next: response => this.galleryImages.set(response.data),
+        error: (error: HttpErrorResponse) => console.error('Could not load gallery photos for the home page.', error)
       });
   }
   ;

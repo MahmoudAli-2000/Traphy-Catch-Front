@@ -105,26 +105,11 @@
               grab-cursor="true"
               pagination="true"
               navigation="true">
-              <swiper-slide class="fishing-about-slide">
-                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.39 PM.jpeg"
-                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
-              </swiper-slide>
-              <swiper-slide class="fishing-about-slide">
-                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.39 PM (1).jpeg"
-                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
-              </swiper-slide>
-              <swiper-slide class="fishing-about-slide">
-                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.40 PM.jpeg"
-                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
-              </swiper-slide>
-              <swiper-slide class="fishing-about-slide">
-                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.41 PM.jpeg"
-                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
-              </swiper-slide>
-              <swiper-slide class="fishing-about-slide">
-                <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.42 PM.jpeg"
-                  [alt]="'ABOUT.IMAGE_ALT' | t" class="fishing-about-image">
-              </swiper-slide>
+              @for (photo of galleryImages(); track photo.id) {
+                <swiper-slide class="fishing-about-slide">
+                  <img [src]="photo.imageUrl" [alt]="photo.altText || ('ABOUT.IMAGE_ALT' | t)" class="fishing-about-image" loading="lazy">
+                </swiper-slide>
+              }
             </swiper-container>
             <div class="fishing-about-image-shade"></div>
             <div class="fishing-about-image-caption">

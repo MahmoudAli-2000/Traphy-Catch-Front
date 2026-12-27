@@ -1,7 +1,7 @@
 {
   "/api": {
-    "target": "https://traphy2.runasp.net",
-    "secure": true,
+    "target": "https://localhost:7065",
+    "secure": false,
     "changeOrigin": true
   }
 }

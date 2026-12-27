@@ -285,7 +285,10 @@ export const AR = {
       OPEN_PHOTO: "فتح الصورة",
       CLOSE: "إغلاق المعرض",
       PREVIOUS: "الصورة السابقة",
-      NEXT: "الصورة التالية"
+      NEXT: "الصورة التالية",
+      EMPTY: "المعرض فارغ حاليًا. تفقده قريبًا.",
+      ERROR: "تعذر تحميل صور المعرض.",
+      RETRY: "أعد المحاولة"
     },
     EXPERIENCE: {
       BADGE: "مغامرة الصيد مع Trophy Catch",

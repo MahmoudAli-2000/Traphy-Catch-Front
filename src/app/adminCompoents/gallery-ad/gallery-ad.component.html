@@ -1,0 +1,110 @@
+<main class="gallery-admin">
+  <header class="page-heading">
+    <div>
+      <span class="eyebrow"><i class="fa-solid fa-images"></i> CONTENT MANAGEMENT</span>
+      <h1>Photo gallery</h1>
+      <p>Upload and organize the photos shown in your public gallery.</p>
+    </div>
+    <div class="image-count">
+      <i class="fa-solid fa-camera"></i>
+      <span><strong>{{ totalCount }}</strong> gallery photos</span>
+    </div>
+  </header>
+
+  <section class="upload-panel" aria-labelledby="upload-title">
+    <div class="panel-title">
+      <span class="panel-icon"><i class="fa-solid fa-cloud-arrow-up"></i></span>
+      <div>
+        <h2 id="upload-title">Upload photos</h2>
+        <p>Choose one image or select several to upload them together.</p>
+      </div>
+    </div>
+
+    <label class="file-picker" for="gallery-files">
+      <i class="fa-regular fa-images"></i>
+      <span><strong>Browse photos</strong><small>Image files · up to 15 MB each</small></span>
+      <input #fileInput id="gallery-files" type="file" accept="image/*" multiple (change)="onFilesSelected($event)">
+    </label>
+
+    @if (selectedFiles().length === 1) {
+      <label class="alt-field">
+        <span>Image description <small>(optional)</small></span>
+        <input type="text" name="altText" [(ngModel)]="altText" maxlength="300" placeholder="Describe this photo">
+      </label>
+    }
+
+    @if (selectedFiles().length > 0) {
+      <div class="selection-summary">
+        <strong>{{ selectedFiles().length }} {{ selectedFiles().length === 1 ? 'photo' : 'photos' }} selected</strong>
+        <button type="button" class="clear-selection" (click)="resetSelection()">Clear selection</button>
+      </div>
+      <div class="preview-grid">
+        @for (file of selectedFiles(); track file.name + file.lastModified; let i = $index) {
+          <div class="preview-card">
+            <img [src]="previewUrls()[i]" [alt]="file.name">
+            <span>{{ file.name }}</span>
+          </div>
+        }
+      </div>
+      <div class="upload-actions">
+        <span>{{ selectedFiles().length > 1 ? 'Selected photos will be uploaded together.' : 'Single image upload' }}</span>
+        <button type="button" class="upload-button" [disabled]="isUploading()" (click)="upload()">
+          @if (isUploading()) {
+            <i class="fa-solid fa-spinner fa-spin"></i> Uploading…
+          } @else {
+            <i class="fa-solid fa-cloud-arrow-up"></i> Upload {{ selectedFiles().length }} {{ selectedFiles().length === 1 ? 'photo' : 'photos' }}
+          }
+        </button>
+      </div>
+    }
+  </section>
+
+  <section class="library-section">
+    <div class="library-heading">
+      <div>
+        <span class="eyebrow">YOUR CONTENT</span>
+        <h2>Gallery library</h2>
+      </div>
+      @if (totalPages > 1) {
+        <span class="page-count">Page {{ pageIndex }} of {{ totalPages }}</span>
+      }
+    </div>
+
+    @if (isLoading()) {
+      <div class="state-card"><i class="fa-solid fa-spinner fa-spin"></i> Loading gallery…</div>
+    } @else if (hasError()) {
+      <div class="state-card error-state">
+        <span>Could not load gallery images.</span>
+        <button type="button" (click)="loadImages()">Try again</button>
+      </div>
+    } @else if (images().length === 0) {
+      <div class="state-card">No gallery images yet. Upload your first photos above.</div>
+    } @else {
+      <div class="image-grid">
+        @for (image of images(); track image.id) {
+          <article class="image-card">
+            <img [src]="image.imageUrl" [alt]="image.altText || 'Gallery photo'" loading="lazy" decoding="async">
+            <div class="image-card-footer">
+              <span title="{{ image.altText || 'Gallery photo' }}">{{ image.altText || ('Photo #' + image.id) }}</span>
+              <button type="button" (click)="deleteImage(image)" [attr.aria-label]="'Delete photo ' + image.id" title="Delete photo">
+                <i class="fa-solid fa-trash"></i>
+              </button>
+            </div>
+          </article>
+        }
+      </div>
+
+      @if (totalPages > 1) {
+        <nav class="pagination" aria-label="Gallery pages">
+          <button type="button" [disabled]="pageIndex <= 1" (click)="changePage(pageIndex - 1)" aria-label="Previous page">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <span>Page {{ pageIndex }} of {{ totalPages }}</span>
+          <button type="button" [disabled]="pageIndex >= totalPages" (click)="changePage(pageIndex + 1)" aria-label="Next page">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </nav>
+      }
+    }
+  </section>
+</main>

@@ -427,7 +427,10 @@ export const FR = {
       OPEN_PHOTO: "Ouvrir la photo",
       CLOSE: "Fermer la galerie",
       PREVIOUS: "Photo précédente",
-      NEXT: "Photo suivante"
+      NEXT: "Photo suivante",
+      EMPTY: "La galerie est vide pour le moment. Revenez bientôt.",
+      ERROR: "Impossible de charger les photos de la galerie.",
+      RETRY: "Réessayer"
     },
     ABOUT_PAGE: {
       TITLE: 'À propos de Trophy Catch',

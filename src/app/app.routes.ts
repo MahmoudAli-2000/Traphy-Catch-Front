@@ -70,6 +70,7 @@ export const routes: Routes = [
   
         { path: 'emails', loadComponent: () => import('./adminCompoents/email-ad/email-ad.component').then(m => m.EmailAdComponent), canActivate: [authGuardGuard], title: 'Emails' },
         { path: 'custom-trips', loadComponent: () => import('./adminCompoents/custom-trips-ad/custom-trips-ad.component').then(m => m.CustomTripsAdComponent), canActivate: [authGuardGuard], title: 'Custom Trip Requests' },
+        { path: 'gallery', loadComponent: () => import('./adminCompoents/gallery-ad/gallery-ad.component').then(m => m.GalleryAdComponent), canActivate: [authGuardGuard], title: 'Gallery Dashboard' },
         { path: 'users', loadComponent: () => import('./adminCompoents/users/users.component').then(m => m.UsersComponent), canActivate: [authGuardGuard], title: 'Users' },
   
         { path: 'tourCreate', loadComponent: () => import('./adminCompoents/create-tour/create-tour.component').then(m => m.CreateTourComponent), canActivate: [authGuardGuard], title: 'Admin Create a Tour' },

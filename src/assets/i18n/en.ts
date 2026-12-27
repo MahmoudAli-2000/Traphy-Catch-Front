@@ -493,7 +493,10 @@ PRICE_NOTE: 'per group',      FORM: {
     OPEN_PHOTO: "Open photo",
     CLOSE: "Close gallery",
     PREVIOUS: "Previous photo",
-    NEXT: "Next photo"
+    NEXT: "Next photo",
+    EMPTY: "The gallery is empty for now. Check back soon.",
+    ERROR: "Gallery photos could not be loaded.",
+    RETRY: "Try again"
   },
   ABOUT_PAGE: {
     TITLE: 'About Trophy Catch',

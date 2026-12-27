@@ -1,4 +1,7 @@
-import { Component, HostListener, inject } from '@angular/core';
+import { Component, HostListener, inject, OnInit, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { GalleryService } from '../../core/services/gallery.service';
+import { IGalleryImage } from '../../core/interfaces/igallery-image';
 import { TranslatedPipe } from '../../core/pipes/translate.pipe';
 import { TranslationService } from '../../core/services/translation.service';
 
@@ -9,106 +12,49 @@ import { TranslationService } from '../../core/services/translation.service';
   templateUrl: './gallery.component.html',
   styleUrl: './gallery.component.css'
 })
-export class GalleryComponent {
+export class GalleryComponent implements OnInit {
+  private readonly galleryService = inject(GalleryService);
   readonly translations = inject(TranslationService);
   readonly language = this.translations.lang;
+  readonly photos = signal<IGalleryImage[]>([]);
+  readonly isLoading = signal(false);
+  readonly hasError = signal(false);
+  readonly pageSize = 18;
+  pageIndex = 0;
+  totalCount = 0;
   selectedIndex: number | null = null;
-  visibleCount = 18;
 
-  readonly photos = [
-    'WhatsApp Image 2026-12-15 at 2.01.39 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.39 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.40 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.40 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.41 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.41 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.42 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.42 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.43 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.43 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.44 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.45 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.45 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.01.45 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.00 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.01 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.02 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.02 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.03 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.05 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.05 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.06 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.06 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.06 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.07 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.07 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.08 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.08 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.08 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.09 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.10 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.11 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.12 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.12 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.13 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.15 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.16 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.16 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.17 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.17 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.18 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.19 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.24 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.25 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.26 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.27 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.27 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.28 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.29 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.29 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.30 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.30 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.31 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.32 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.33 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.36 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.40 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.41 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.41 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.41 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.42 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.42 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.42 PM (3).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.42 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.43 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.43 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.44 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.44 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.45 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.45 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.45 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.46 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.46 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.46 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.47 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.48 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.48 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.48 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.49 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.50 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.50 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.51 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.51 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.52 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.52 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.52 PM.jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.53 PM (1).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.53 PM (2).jpeg',
-    'WhatsApp Image 2026-12-15 at 2.03.53 PM.jpeg'
-  ];
+  ngOnInit(): void {
+    this.loadPhotos();
+  }
 
   get photoUrl(): string {
-    return this.selectedIndex === null ? '' : `assets/images/gallery/${encodeURI(this.photos[this.selectedIndex])}`;
+    return this.selectedIndex === null ? '' : this.photos()[this.selectedIndex]?.imageUrl ?? '';
+  }
+
+  get canLoadMore(): boolean {
+    return this.photos().length < this.totalCount;
+  }
+
+  loadPhotos(append = false): void {
+    if (this.isLoading()) return;
+
+    const requestedPage = append ? this.pageIndex + 1 : 1;
+    this.isLoading.set(true);
+    this.hasError.set(false);
+    this.galleryService.getImages(requestedPage, this.pageSize, this.language()).subscribe({
+      next: response => {
+        this.photos.set(append ? [...this.photos(), ...response.data] : response.data);
+        this.totalCount = response.count;
+        this.pageIndex = requestedPage;
+        this.isLoading.set(false);
+      },
+      error: (error: HttpErrorResponse) => {
+        console.error('Could not load gallery images.', error);
+        this.hasError.set(true);
+        this.isLoading.set(false);
+      }
+    });
   }
 
   open(index: number): void {
@@ -120,19 +66,19 @@ export class GalleryComponent {
   }
 
   previous(): void {
-    if (this.selectedIndex !== null) {
-      this.selectedIndex = (this.selectedIndex - 1 + this.photos.length) % this.photos.length;
+    if (this.selectedIndex !== null && this.photos().length > 0) {
+      this.selectedIndex = (this.selectedIndex - 1 + this.photos().length) % this.photos().length;
     }
   }
 
   next(): void {
-    if (this.selectedIndex !== null) {
-      this.selectedIndex = (this.selectedIndex + 1) % this.photos.length;
+    if (this.selectedIndex !== null && this.photos().length > 0) {
+      this.selectedIndex = (this.selectedIndex + 1) % this.photos().length;
     }
   }
 
   loadMore(): void {
-    this.visibleCount = Math.min(this.visibleCount + 18, this.photos.length);
+    this.loadPhotos(true);
   }
 
   @HostListener('document:keydown', ['$event'])

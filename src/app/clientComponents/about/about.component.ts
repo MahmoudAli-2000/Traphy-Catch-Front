@@ -8,6 +8,8 @@ import { CommonModule } from '@angular/common';
 import { ReloadableComponent } from '../reloadable/reloadable.component';
 import { HttpErrorResponse } from '@angular/common/http';
 import { isPlatformBrowser } from '@angular/common';
+import { GalleryService } from '../../core/services/gallery.service';
+import { IGalleryImage } from '../../core/interfaces/igallery-image';
 
 @Component({
   selector: 'app-about',
@@ -19,8 +21,10 @@ import { isPlatformBrowser } from '@angular/common';
 export class AboutComponent extends ReloadableComponent implements AfterViewChecked {
 
     private readonly AboutService = inject(AboutService);
+    private readonly galleryService = inject(GalleryService);
 
     aboutdataData: WritableSignal<IAbout | null> = signal(null);
+    readonly galleryImages = signal<IGalleryImage[]>([]);
     fishingTripsCount = signal(0);
     customersCount = signal(0);
 
@@ -200,6 +204,13 @@ export class AboutComponent extends ReloadableComponent implements AfterViewChec
               console.log(err.message);
             }
           });
+
+      this.galleryService.getImages(1, 1)
+        .pipe(takeUntil(this.destroy$))
+        .subscribe({
+          next: response => this.galleryImages.set(response.data),
+          error: (error: HttpErrorResponse) => console.error('Could not load the gallery photo for the about page.', error)
+        });
     }
 
     // ========================

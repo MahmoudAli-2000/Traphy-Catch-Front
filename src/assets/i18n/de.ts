@@ -494,7 +494,10 @@ PRICE_NOTE: 'pro Gruppe',      FORM: {
       OPEN_PHOTO: "Foto öffnen",
       CLOSE: "Galerie schließen",
       PREVIOUS: "Vorheriges Foto",
-      NEXT: "Nächstes Foto"
+      NEXT: "Nächstes Foto",
+      EMPTY: "Die Galerie ist derzeit leer. Schauen Sie bald wieder vorbei.",
+      ERROR: "Die Galeriefotos konnten nicht geladen werden.",
+      RETRY: "Erneut versuchen"
     },
     ABOUT_PAGE: {
       TITLE: 'Über Trophy Catch',

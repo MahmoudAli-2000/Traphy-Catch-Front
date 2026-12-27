@@ -466,7 +466,10 @@ PRICE_NOTE: 'per groep',      FORM: {
       OPEN_PHOTO: "Foto openen",
       CLOSE: "Galerij sluiten",
       PREVIOUS: "Vorige foto",
-      NEXT: "Volgende foto"
+      NEXT: "Volgende foto",
+      EMPTY: "De galerij is momenteel leeg. Kom binnenkort terug.",
+      ERROR: "De galerijfoto's konden niet worden geladen.",
+      RETRY: "Opnieuw proberen"
     },
     ABOUT_PAGE: {
       TITLE: 'Over Trophy Catch',

@@ -2485,6 +2485,7 @@ swiper-slide * {
   margin-inline: auto;
   aspect-ratio: 1 / 1.04;
   overflow: visible;
+  background: linear-gradient(145deg, #0d4560, #0e8794);
   border: 1px solid rgba(255, 255, 255, 0.2);
   border-radius: 28px;
   box-shadow: 0 28px 70px rgba(0, 0, 0, 0.32);

@@ -2,7 +2,9 @@
 
   <!-- ================= HERO ================= -->
   <section class="about-hero">
-    <img src="../../../assets/images/gallery/WhatsApp Image 2026-12-15 at 2.01.45 PM (1).jpeg" loading="lazy" [attr.alt]="'ABOUT_PAGE.IMAGE_ALT' | t">
+    @if (galleryImages().length > 0) {
+      <img [src]="galleryImages()[0].imageUrl" loading="lazy" [attr.alt]="galleryImages()[0].altText || ('ABOUT_PAGE.IMAGE_ALT' | t)">
+    }
   </section>
 
   <!-- ================= ABOUT CONTENT ================= -->

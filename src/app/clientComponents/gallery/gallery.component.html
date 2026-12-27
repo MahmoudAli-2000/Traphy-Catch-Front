@@ -1,5 +1,8 @@
 <main class="gallery-page" [attr.dir]="language() === 'ar' ? 'rtl' : 'ltr'">
   <section class="gallery-hero">
+    @if (photos().length > 0) {
+      <img class="gallery-hero-image" [src]="photos()[0].imageUrl" [alt]="photos()[0].altText || ''">
+    }
     <div class="gallery-watermark" aria-hidden="true"><i class="fa-solid fa-camera"></i></div>
     <span class="gallery-eyebrow"><i class="fa-solid fa-fish-fins"></i> {{ 'GALLERY.EYEBROW' | t }}</span>
     <h1>{{ 'GALLERY.TITLE' | t }}</h1>
@@ -12,26 +15,45 @@
         <span>{{ 'GALLERY.KICKER' | t }}</span>
         <h2>{{ 'GALLERY.SUBTITLE' | t }}</h2>
       </div>
-      <p><i class="fa-solid fa-images" aria-hidden="true"></i> {{ photos.length }} {{ 'GALLERY.PHOTOS' | t }}</p>
+      <p><i class="fa-solid fa-images" aria-hidden="true"></i> {{ totalCount }} {{ 'GALLERY.PHOTOS' | t }}</p>
     </div>
 
-    <div class="gallery-grid">
-      @for (photo of photos.slice(0, visibleCount); track photo; let i = $index) {
-        <button class="gallery-card" type="button" (click)="open(i)" [attr.aria-label]="'GALLERY.OPEN_PHOTO' | t">
-          <img
-            [src]="'assets/images/gallery/' + photo"
-            [alt]="'Trophy Catch fishing trip photo ' + (i + 1)"
-            loading="lazy">
-          <span class="gallery-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
-        </button>
-      }
-    </div>
+    @if (isLoading() && photos().length === 0) {
+      <div class="gallery-state"><i class="fa-solid fa-spinner fa-spin"></i></div>
+    } @else if (hasError() && photos().length === 0) {
+      <div class="gallery-state gallery-error">
+        <p>{{ 'GALLERY.ERROR' | t }}</p>
+        <button class="load-more" type="button" (click)="loadPhotos()">{{ 'GALLERY.RETRY' | t }}</button>
+      </div>
+    } @else if (photos().length === 0) {
+      <div class="gallery-state">{{ 'GALLERY.EMPTY' | t }}</div>
+    } @else {
+      <div class="gallery-grid">
+        @for (photo of photos(); track photo.id; let i = $index) {
+          <button class="gallery-card" type="button" (click)="open(i)" [attr.aria-label]="'GALLERY.OPEN_PHOTO' | t">
+            <img
+              [src]="photo.imageUrl"
+              [alt]="photo.altText || ('Trophy Catch fishing trip photo ' + (i + 1))"
+              loading="lazy"
+              decoding="async">
+            <span class="gallery-overlay"><i class="fa-solid fa-expand" aria-hidden="true"></i></span>
+          </button>
+        }
+      </div>
+    }
 
-    @if (visibleCount < photos.length) {
-      <button class="load-more" type="button" (click)="loadMore()">
+    @if (canLoadMore) {
+      <button class="load-more" type="button" (click)="loadMore()" [disabled]="isLoading()">
+        @if (isLoading()) {
+          <i class="fa-solid fa-spinner fa-spin" aria-hidden="true"></i>
+        } @else {
         {{ 'GALLERY.LOAD_MORE' | t }}
         <i class="fa-solid fa-arrow-down" aria-hidden="true"></i>
+        }
       </button>
+    }
+    @if (hasError() && photos().length > 0) {
+      <p class="load-error">{{ 'GALLERY.ERROR' | t }} <button type="button" (click)="loadPhotos(true)">{{ 'GALLERY.RETRY' | t }}</button></p>
     }
   </section>
 </main>
@@ -48,6 +70,6 @@
     <button class="lightbox-nav lightbox-next" type="button" (click)="next(); $event.stopPropagation()" [attr.aria-label]="'GALLERY.NEXT' | t">
       <i class="fa-solid fa-chevron-right"></i>
     </button>
-    <span class="lightbox-count">{{ selectedIndex + 1 }} / {{ photos.length }}</span>
+    <span class="lightbox-count">{{ selectedIndex + 1 }} / {{ photos().length }}</span>
   </div>
 }

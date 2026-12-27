@@ -10,6 +10,7 @@
   height: 70vh;
   min-height: 420px;
   overflow: hidden;
+  background: linear-gradient(135deg, #073b55, #087b9c);
 }
 
 .about-hero img {
